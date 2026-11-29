@@ -1,5 +1,5 @@
 {
-	"syncedAt": "2026-11-28T15:10:16.227Z",
+	"syncedAt": "2026-11-29T15:12:39.649Z",
 	"repos": [
 		{
 			"name": "www",
@@ -9,7 +9,7 @@
 			"language": "TypeScript",
 			"stars": 1,
 			"year": 2026,
-			"pushedAt": "2026-11-27T16:16:56Z"
+			"pushedAt": "2026-11-28T15:10:17Z"
 		},
 		{
 			"name": "evilcharts-sv",
@@ -273,13 +273,6 @@
 		}
 	],
 	"commits": [
-		{
-			"repo": "www",
-			"message": "fix: switch theme instantly on ios instead of the dither",
-			"sha": "de9cce8",
-			"url": "https://github.com/mielsense/www/commit/de9cce8248b728e5d03018c86d3554906eac32c9",
-			"date": "2026-11-20T13:45:07Z"
-		},
 		{
 			"repo": "mielui",
 			"message": "feat(docs): redesign the home page (#30)",
@@ -552,44 +545,16 @@
 			"sha": "c43b590",
 			"url": "https://github.com/mielsense/evilcharts-sv/commit/c43b59000d927b23773b72834703bd9b59a4561c",
 			"date": "2026-08-30T17:46:09Z"
+		},
+		{
+			"repo": "evilcharts-sv",
+			"message": "fix(site): move docs header notch left",
+			"sha": "f7fe70b",
+			"url": "https://github.com/mielsense/evilcharts-sv/commit/f7fe70b00a53c339bb8a227133997b93fda87243",
+			"date": "2026-08-30T16:12:49Z"
 		}
 	],
 	"contributions": [
-		{
-			"date": "2025-11-23",
-			"count": 0,
-			"level": 0
-		},
-		{
-			"date": "2025-11-24",
-			"count": 0,
-			"level": 0
-		},
-		{
-			"date": "2025-11-25",
-			"count": 0,
-			"level": 0
-		},
-		{
-			"date": "2025-11-26",
-			"count": 0,
-			"level": 0
-		},
-		{
-			"date": "2025-11-27",
-			"count": 1,
-			"level": 1
-		},
-		{
-			"date": "2025-11-28",
-			"count": 1,
-			"level": 1
-		},
-		{
-			"date": "2025-11-29",
-			"count": 0,
-			"level": 0
-		},
 		{
 			"date": "2025-11-30",
 			"count": 0,
@@ -2407,6 +2372,11 @@
 		},
 		{
 			"date": "2026-11-28",
+			"count": 0,
+			"level": 0
+		},
+		{
+			"date": "2026-11-29",
 			"count": 0,
 			"level": 0
 		}
