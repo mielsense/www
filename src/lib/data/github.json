@@ -1,6 +1,16 @@
 {
-	"syncedAt": "2026-11-30T18:34:05.929Z",
+	"syncedAt": "2026-12-02T01:26:56.640Z",
 	"repos": [
+		{
+			"name": "mielwm",
+			"description": "A tiling window manager for macOS that keeps every window on one endless canvas.",
+			"url": "https://github.com/mielsense/mielwm",
+			"homepage": "https://wm.miel.my",
+			"language": "Swift",
+			"stars": 0,
+			"year": 2026,
+			"pushedAt": "2026-12-01T06:41:42Z"
+		},
 		{
 			"name": "www",
 			"description": "Portfolio website",
@@ -9,7 +19,7 @@
 			"language": "TypeScript",
 			"stars": 1,
 			"year": 2026,
-			"pushedAt": "2026-11-29T15:12:40Z"
+			"pushedAt": "2026-11-30T18:34:06Z"
 		},
 		{
 			"name": "evilcharts-sv",
@@ -40,16 +50,6 @@
 			"stars": 5,
 			"year": 2026,
 			"pushedAt": "2026-11-17T20:50:43Z"
-		},
-		{
-			"name": "mielwm",
-			"description": "A tiling window manager for macOS that keeps every window on one endless canvas.",
-			"url": "https://github.com/mielsense/mielwm",
-			"homepage": "https://wm.miel.my",
-			"language": "Swift",
-			"stars": 0,
-			"year": 2026,
-			"pushedAt": "2026-11-02T09:11:42Z"
 		},
 		{
 			"name": "mielsense",
@@ -2382,6 +2382,16 @@
 		},
 		{
 			"date": "2026-11-30",
+			"count": 0,
+			"level": 0
+		},
+		{
+			"date": "2026-12-01",
+			"count": 0,
+			"level": 0
+		},
+		{
+			"date": "2026-12-02",
 			"count": 0,
 			"level": 0
 		}
