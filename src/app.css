@@ -35,6 +35,10 @@
 	--color-amber: #8f6100;
 	--color-lavender: #8064d6;
 	--color-periwinkle: #5c62e2;
+	--color-pink: #c2417f;
+	/* the frame the meadow sits in: a well, and the screen inside it */
+	--color-well: #f1f2ec;
+	--color-screen: #f6f6f2;
 	/* the contribution graph: lavender rising out of the empty cell's fill */
 	--color-heat-1: #d1cce4;
 	--color-heat-2: #b6a9df;
@@ -61,6 +65,9 @@
 	--color-amber: #ffc440;
 	--color-lavender: #c0a8f6;
 	--color-periwinkle: #969cff;
+	--color-pink: #ffaac8;
+	--color-well: #121411;
+	--color-screen: #141713;
 	--color-heat-1: #3c3749;
 	--color-heat-2: #71648e;
 	--color-heat-3: #9786bf;
@@ -128,8 +135,9 @@
 		border-radius: 6px;
 	}
 
+	/* each section sets --hl to its own flower, so selected text takes that color */
 	::selection {
-		background: var(--color-strong);
+		background: var(--hl, var(--color-strong));
 		color: var(--color-page);
 	}
 }

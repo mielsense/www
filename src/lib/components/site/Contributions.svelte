@@ -32,7 +32,7 @@
 	};
 </script>
 
-<section class="reveal flex flex-col gap-4 pt-[72px]" aria-labelledby="contributions" style:--delay="{delay}ms" style:--rise="6px">
+<section class="reveal flex flex-col gap-4 pt-[72px]" aria-labelledby="contributions" style:--delay="{delay}ms" style:--rise="6px" style:--hl="var(--color-lavender)">
 	<h2 id="contributions" class="tabular-nums">
 		{#if hovered}
 			<span class="text-strong">{number.format(hovered.count)}</span> {t.day(hovered.count, long.format(asDate(hovered.date)))}

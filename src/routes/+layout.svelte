@@ -133,12 +133,16 @@
 <PreviewCard />
 
 <div class="mx-auto flex min-h-dvh max-w-[672px] flex-col px-4">
-	<header class="reveal flex items-center justify-between pt-7" style:--rise="0px" style:--duration="400ms">
-		<a href={home} class="vt -my-2 py-2 text-[17px] leading-[24px] font-medium tracking-[-0.02em] text-strong" style:view-transition-name="wordmark" aria-current={path === home ? 'page' : undefined}>miel</a>
-		<nav class="flex items-center gap-5 text-[14px] leading-[18px] tracking-normal">
+	<!-- centered on the hero's axis: the wordmark, a hairline, then the links -->
+	<header class="reveal flex items-center justify-center gap-4 pt-4 text-[14px] leading-[18px] tracking-normal" style:--rise="0px" style:--duration="400ms">
+		<a href={home} class="vt flex min-h-11 items-center text-[15px] font-medium tracking-[-0.01em] text-strong" style:view-transition-name="wordmark" aria-current={path === home ? 'page' : undefined}>miel</a>
+		<span class="h-3 w-px bg-(--color-panel-edge)" aria-hidden="true"></span>
+		<nav class="flex items-center gap-4">
 			<a href={t.other.href} hreflang={t.other.lang} lang={t.other.lang} aria-label={t.other.aria} data-sveltekit-noscroll class="press flex min-h-11 items-center hover:text-strong">{t.other.label}</a>
 			<a href="{home}#contact" class="press flex min-h-11 items-center hover:text-strong">{t.contact}</a>
-			<button type="button" class="press flex min-h-11 cursor-pointer items-center hover:text-strong" aria-label={t.theme.aria(theme.dark)} onclick={(event) => theme.toggle({ x: event.clientX, y: event.clientY })}>◐</button>
+			<button type="button" class="press flex size-11 cursor-pointer items-center justify-center -mx-4 hover:text-strong" aria-label={t.theme.aria(theme.dark)} onclick={(event) => theme.toggle({ x: event.clientX, y: event.clientY })}
+				><span class="moon size-3 rounded-full border-[1.5px] border-current" aria-hidden="true"></span></button
+			>
 		</nav>
 	</header>
 
@@ -164,3 +168,10 @@
 		</div>
 	</footer>
 </div>
+
+<style>
+	/* a disc half filled with the text color: the theme toggle */
+	.moon {
+		background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+	}
+</style>

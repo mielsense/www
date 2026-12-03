@@ -50,6 +50,8 @@ function palette(dark: boolean): RGB[] {
 /* ---------- layout ---------- */
 
 export type Garden = {
+	/** How many columns wide the grid is. */
+	cols: number;
 	ch: string[];
 	color: Uint8Array;
 	/** Strength of the tile behind the glyph, 0 for none. */
@@ -86,21 +88,29 @@ const at = (ramp: string, t: number) => ramp[Math.max(0, Math.min(ramp.length - 
 
 const DEFAULT_SEED = 23;
 
-export function grow(seed = DEFAULT_SEED): Garden {
+/** An empty grid of `cols` by `rows`, and the tools that grow things on it. */
+function sketch(cols: number, rows: number, seed: number, stemColor: number = HUES.twig + 1) {
 	const r = rng(seed);
 	const between = (a: number, b: number) => a + r() * (b - a);
 	const pick = <T>(list: readonly T[]) => list[Math.floor(r() * list.length)];
-	const n = COLS * ROWS;
+	const n = cols * rows;
 	const g: Garden = {
-		ch: Array(n).fill(' '), color: new Uint8Array(n), tile: new Float32Array(n),
-		group: new Int16Array(n).fill(-1), reach: new Float32Array(n), groups: 0, top: 0, bottom: ROWS - 1
+		cols, ch: Array(n).fill(' '), color: new Uint8Array(n), tile: new Float32Array(n),
+		group: new Int16Array(n).fill(-1), reach: new Float32Array(n), groups: 0, top: 0, bottom: rows - 1
 	};
 
+	// `layer.back` draws a layer behind: each color's deepest shade, on a fainter tile
+	const layer = { back: false };
 	const put = (x: number, y: number, ch: string, color: number, tile: number, group = -1, reach = 0) => {
 		x = Math.round(x);
 		y = Math.round(y);
-		if (x < 0 || y < 0 || x >= COLS || y >= ROWS || ch === ' ') return;
-		const i = y * COLS + x;
+		if (x < 0 || y < 0 || x >= cols || y >= rows || ch === ' ') return;
+		const i = y * cols + x;
+		if (layer.back) {
+			if (g.ch[i] !== ' ' && g.tile[i] > tile * 0.55) return;
+			color = color < HUES.twig ? Math.max(0, color - 1) : color - ((color - HUES.twig) % 3);
+			tile *= 0.55;
+		}
 		g.ch[i] = ch;
 		g.color[i] = color;
 		g.tile[i] = tile;
@@ -163,10 +173,17 @@ export function grow(seed = DEFAULT_SEED): Garden {
 			a += (r() - 0.5) * wander;
 			x += (Math.cos(a) * 0.5) / ASPECT;
 			y += Math.sin(a) * 0.5;
-			if (k % 2 === 0) put(x, y, stroke(a), HUES.twig + 1, 0.07);
+			if (k % 2 === 0) put(x, y, stroke(a), stemColor, 0.07);
 		}
 		return { x, y, a };
 	};
+
+	return { g, r, between, pick, put, layer, leaf, flower, bud, stem };
+}
+
+/** The garland at the foot of the page. */
+export function grow(seed = DEFAULT_SEED): Garden {
+	const { g, r, between, pick, leaf, flower, bud, stem } = sketch(COLS, ROWS, seed);
 
 	// A bouquet: leaves fanning out from a center, one to three big flower heads over them, a
 	// sprig or two reaching up with a bud, a tendril hanging down.
@@ -211,17 +228,88 @@ export function grow(seed = DEFAULT_SEED): Garden {
 	return g;
 }
 
+const MEADOW_BLOOMS = [HUES.amber, HUES.orange, HUES.coral, HUES.rose, HUES.pink, HUES.periwinkle, HUES.lavender, HUES.amber, HUES.coral, HUES.pink];
+
+/**
+ * The framed garden under the hero: grown, not placed. Plants rise from the bottom edge on
+ * curving stems in clumps of different sizes, a dimmer layer behind them, a vine trailing in
+ * from the top left. The whole grid shows, sky included.
+ */
+export function growMeadow(seed = 11): Garden {
+	const cols = 130, rows = 31;
+	const { g, r, between, pick, put, layer, leaf, flower, bud, stem } = sketch(cols, rows, seed, HUES.leaf + 1);
+
+	const plant = (x: number, height: number, curl: number, front: boolean) => {
+		let y = rows + 0.5, a = -Math.PI / 2 + between(-0.15, 0.15);
+		const steps = Math.floor(height * 2), pts: { x: number; y: number; a: number }[] = [];
+		for (let k = 0; k < steps; k++) {
+			a += curl * 0.035 + (r() - 0.5) * 0.18;
+			x += (Math.cos(a) * 0.5) / ASPECT;
+			y += Math.sin(a) * 0.5;
+			pts.push({ x, y, a });
+			if (k % 2 === 0) put(x, y, stroke(a), HUES.leaf + 1, 0.08);
+		}
+		// leaves alternate up the stem, smaller toward the top
+		for (let k = 3, side = r() < 0.5 ? 1 : -1; k < pts.length - 3; k += Math.floor(between(3, 6)), side = -side) {
+			const p = pts[k], t = k / pts.length;
+			leaf(p.x, p.y, p.a + side * between(0.9, 1.4), between(2.2, 3.8) * (1.1 - t * 0.5), between(0.8, 1.25), front ? 1 + Math.floor(r() * 3) : 1);
+		}
+		// sometimes a side shoot with its own flower
+		if (pts.length > 14 && r() < 0.55) {
+			const p = pts[Math.floor(pts.length * between(0.4, 0.65))], side = r() < 0.5 ? 1 : -1;
+			const end = stem(p.x, p.y, p.a + side * 0.8, Math.floor(between(5, 10)), 0.3);
+			if (r() < 0.5) flower(end.x, end.y - 0.5, between(1.2, 1.8), pick(MEADOW_BLOOMS));
+			else bud(end.x, end.y, pick(MEADOW_BLOOMS));
+		}
+		const tip = pts[pts.length - 1];
+		if (r() < 0.8) flower(tip.x, tip.y - 0.6, front ? between(1.8, 3.1) : between(1.3, 2.2), pick(MEADOW_BLOOMS));
+		else bud(tip.x, tip.y, pick(MEADOW_BLOOMS));
+	};
+
+	layer.back = true;
+	for (let k = 0; k < 16; k++) plant(between(-4, cols + 4), between(9, 22), between(-1.2, 1.2), false);
+	layer.back = false;
+
+	// clumps of different sizes with open ground between them, then a few loners
+	for (const [cx, count, tall] of [[12, 6, 1], [44, 3, 0.7], [70, 5, 0.9], [101, 4, 0.8], [124, 3, 0.6]])
+		for (let k = 0; k < count; k++) {
+			const x = cx + between(-7, 7);
+			plant(x, between(8, 24) * tall, (x - cx) * 0.12 + between(-0.6, 0.6), true);
+		}
+	for (const x of [29, 58, 86, 115]) if (r() < 0.75) plant(x + between(-3, 3), between(5, 10), between(-0.8, 0.8), true);
+
+	// a vine trailing in from the top left, leaves hanging off it, clusters drooping
+	let x = -1, y = 1.5, a = 0.12;
+	for (let k = 0; k < 70; k++) {
+		a += 0.012 + (r() - 0.5) * 0.16;
+		x += (Math.cos(a) * 0.5) / ASPECT;
+		y += Math.sin(a) * 0.5;
+		if (k % 2 === 0) put(x, y, stroke(a), HUES.leaf + 1, 0.08);
+		if (k % 7 === 3) leaf(x, y, Math.PI / 2 + between(-0.6, 0.6), between(1.8, 2.8), 0.9, 2);
+		if (k % 11 === 6) {
+			const hue = pick([HUES.lavender, HUES.pink, HUES.periwinkle]);
+			for (let d = 1; d < 4; d++) put(x + between(-0.5, 0.5), y + d, pick(['o', '*', '%']), hue + (d === 1 ? 2 : 1), 0.22);
+		}
+	}
+
+	// grass at the foot
+	for (let x = 0; x < cols; x++)
+		if (r() < 0.7) for (let k = 0; k < Math.floor(between(1, 3)); k++) put(x, rows - 1 - k, pick(['|', '/', '\\', "'", ',']), HUES.leaf + Math.floor(between(1, 4.9)), 0.12);
+	return g;
+}
+
 /** The garden is the same on every visit, so it's grown once; the layout reads its height. */
 export const garden = grow();
 /** How many rows the canvas shows, and the smallest a cell may get on a phone. */
 export const GARDEN_ROWS = garden.bottom - garden.top + 1;
 export const MIN_CELL = 3.75;
+export const meadow = growMeadow();
 
 /* ---------- drawing ---------- */
 
-export function mountGarden(canvas: HTMLCanvasElement) {
+export function mountGarden(canvas: HTMLCanvasElement, source: Garden = garden) {
 	const ctx = canvas.getContext('2d')!;
-	let g = garden;
+	let g = source;
 	let bend = new Float32Array(0), speed = new Float32Array(0), phase = new Float32Array(0), anchor = new Float32Array(0);
 	// only the cells that hold something, grouped by color so the canvas changes fill as little as
 	// it can; and each tile's color as a string, built once per theme instead of every frame
@@ -233,10 +321,10 @@ export function mountGarden(canvas: HTMLCanvasElement) {
 		speed = new Float32Array(g.groups);
 		phase = Float32Array.from({ length: g.groups }, (_, i) => i * 2.39);
 		anchor = new Float32Array(g.groups);
-		for (let i = 0; i < g.ch.length; i++) if (g.group[i] >= 0) anchor[g.group[i]] = i % COLS;
+		for (let i = 0; i < g.ch.length; i++) if (g.group[i] >= 0) anchor[g.group[i]] = i % g.cols;
 		cells = Int32Array.from(g.ch.flatMap((c, i) => (c === ' ' ? [] : [i]))).sort((a, b) => g.color[a] - g.color[b]);
 	}
-	plant(garden);
+	plant(source);
 	const still = matchMedia('(prefers-reduced-motion: reduce)');
 
 	let W = 0, H = 0, cw = 0, ch = 0, x0 = 0, tileAlpha = 1, raf = 0, last = 0, time = 0, visible = false;
@@ -248,14 +336,14 @@ export function mountGarden(canvas: HTMLCanvasElement) {
 		W = canvas.clientWidth;
 		// sized from the width: every column fits, until the glyphs would get too small to read on
 		// a phone, then the sides are cropped instead
-		cw = Math.max(W / COLS, MIN_CELL);
+		cw = Math.max(W / g.cols, MIN_CELL);
 		ch = cw / ASPECT;
 		H = canvas.clientHeight;
 		canvas.width = Math.round(W * dpr);
 		canvas.height = Math.round(H * dpr);
 		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 		// wider than the screen on phones: keep the middle
-		x0 = (W - cw * COLS) / 2;
+		x0 = (W - cw * g.cols) / 2;
 		ctx.font = `600 ${ch * 1.02}px ${getComputedStyle(canvas).fontFamily}`;
 		ctx.textBaseline = 'middle';
 		ctx.textAlign = 'center';
@@ -275,20 +363,20 @@ export function mountGarden(canvas: HTMLCanvasElement) {
 		const gap = Math.max(0.5, cw * 0.12);
 		const at = (i: number) => {
 			const p = group[i];
-			return x0 + ((i % COLS) + (p < 0 ? 0 : bend[p] * reach[i])) * cw;
+			return x0 + ((i % g.cols) + (p < 0 ? 0 : bend[p] * reach[i])) * cw;
 		};
 		// tiles first, then glyphs over them: the glyph's own color, faint, a hair smaller than its cell
 		for (let k = 0; k < cells.length; k++) {
 			const i = cells[k];
 			if (tile[i] === 0) continue;
 			ctx.fillStyle = tileStyles[k];
-			ctx.fillRect(at(i) + gap / 2, (((i / COLS) | 0) - g.top) * ch + gap / 2, cw - gap, ch - gap);
+			ctx.fillRect(at(i) + gap / 2, (((i / g.cols) | 0) - g.top) * ch + gap / 2, cw - gap, ch - gap);
 		}
 		let fill = -1;
 		for (let k = 0; k < cells.length; k++) {
 			const i = cells[k];
 			if (color[i] !== fill) ctx.fillStyle = colors[(fill = color[i])];
-			ctx.fillText(glyphs[i], at(i) + cw / 2, (((i / COLS) | 0) - g.top + 0.54) * ch);
+			ctx.fillText(glyphs[i], at(i) + cw / 2, (((i / g.cols) | 0) - g.top + 0.54) * ch);
 		}
 	}
 

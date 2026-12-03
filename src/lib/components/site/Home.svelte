@@ -5,6 +5,7 @@
 	import { commits } from '@/data/activity';
 	import github from '@/data/github.json';
 	import { site } from '@/data/site';
+	import { meadow, mountGarden, MIN_CELL } from '@/garden';
 
 	let { lang }: { lang: Lang } = $props();
 	const t = $derived(copy[lang]);
@@ -28,6 +29,8 @@
 	// blocks enter one after another on the first load, gaps closing up down the page
 	const delays = [60, 120, 170, 210, 250, 280];
 	const onpar = 'https://onpar.design';
+	const mountMeadow = (canvas: HTMLCanvasElement) => mountGarden(canvas, meadow);
+	const meadowRows = meadow.bottom - meadow.top + 1;
 </script>
 
 <svelte:head>
@@ -78,7 +81,7 @@
 {/snippet}
 
 <main class="flex flex-col">
-	<section class="flex flex-col items-center gap-[22px] pt-[72px] text-center sm:pt-[112px]">
+	<section class="flex flex-col items-center gap-[22px] pt-[72px] text-center sm:pt-[120px]" style:--hl="var(--color-rose)">
 		<h1 class="reveal text-[20px] leading-[23px] font-medium tracking-[-0.02em] text-strong" style:--delay="{delays[0]}ms">
 			{t.hero.name} <span class="text-subtle">{t.hero.line}</span>
 		</h1>
@@ -86,9 +89,11 @@
 			href={onpar}
 			target="_blank"
 			rel="noreferrer"
-			class="reveal press flex items-center gap-4 rounded-[18px] border border-hairline py-[13px] ps-[14px] pe-[22px] text-start text-[16px] leading-[24px] sm:gap-5"
+			class="reveal press rounded-[24px] border border-fill bg-well p-[6px]"
 			style:--delay="{delays[0] + 40}ms"
 		>
+			<!-- the same double card as the meadow's frame below -->
+			<span class="flex items-center gap-4 rounded-[18px] border border-hairline bg-screen py-[13px] ps-[14px] pe-[22px] text-start text-[16px] leading-[24px] sm:gap-5">
 			<svg class="size-[38px] shrink-0" viewBox="0 0 72 72" aria-hidden="true">
 				<rect width="72" height="72" rx="16" fill="#EE2E3F" />
 				<rect x="15" y="19" width="32" height="34" rx="3" fill="#FFFFFF" fill-opacity="0.45" />
@@ -98,10 +103,28 @@
 				<span class="text-strong">{t.hero.pill}</span>
 				<span class="text-rose">onpar.design →</span>
 			</span>
+			</span>
 		</a>
 	</section>
 
-	<section class="flex flex-col gap-5 pt-[96px] sm:pt-[140px]">
+	<!-- wider than the column, like a product shot under a hero -->
+	<div
+		class="reveal relative left-1/2 mt-[64px] w-[min(1008px,calc(100vw-32px))] -translate-x-1/2 rounded-[24px] border border-fill bg-well p-2 sm:mt-[88px]"
+		style:--delay="{delays[0] + 80}ms"
+		style:--blur="0px"
+	>
+		<div class="overflow-hidden rounded-[16px] border border-hairline bg-screen">
+			<canvas
+				{@attach mountMeadow}
+				class="block w-full font-mono"
+				style:aspect-ratio="{meadow.cols * 0.6} / {meadowRows}"
+				style:min-height="{(meadowRows * MIN_CELL) / 0.6}px"
+				aria-hidden="true"
+			></canvas>
+		</div>
+	</div>
+
+	<section class="flex flex-col gap-5 pt-[72px] sm:pt-[96px]" style:--hl="var(--color-orange)">
 		{#if lang === 'fr'}
 			<p class="reveal" style:--delay="{delays[1]}ms">
 				<span class="text-strong">Je suis design engineer chez {@render reecall()},</span> où je construis le tableau de bord d’agents vocaux IA qui décrochent et passent
@@ -123,12 +146,12 @@
 		{/if}
 	</section>
 
-	<section class="flex flex-col gap-[14px] pt-[88px]" aria-labelledby="made">
+	<section class="flex flex-col gap-[14px] pt-[88px]" aria-labelledby="made" style:--hl="var(--color-amber)">
 		<h2 id="made" class="reveal" style:--delay="{delays[2]}ms">{t.made.label}</h2>
 		{@render list(t.made.rows, true, delays[2], 'gap-[2px]')}
 	</section>
 
-	<section class="flex flex-col gap-[14px] pt-[72px]" aria-labelledby="work">
+	<section class="flex flex-col gap-[14px] pt-[72px]" aria-labelledby="work" style:--hl="var(--color-pink)">
 		<h2 id="work" class="reveal" style:--delay="{delays[3]}ms">{t.work.label}</h2>
 		{@render list(t.work.rows, false, delays[3], 'gap-2')}
 		<p class="reveal pt-[6px]" style:--delay="{delays[3] + 120}ms">{t.work.stack}</p>
@@ -136,7 +159,7 @@
 
 	<Contributions days={github.contributions} commits={commits.slice(0, 3)} {lang} delay={delays[4]} />
 
-	<section id="contact" class="reveal flex scroll-mt-8 flex-col gap-[17px] pt-[96px] leading-[26.6px]" style:--delay="{delays[5]}ms" aria-labelledby="hello">
+	<section id="contact" class="reveal flex scroll-mt-8 flex-col gap-[17px] pt-[96px] leading-[26.6px]" style:--delay="{delays[5]}ms" aria-labelledby="hello" style:--hl="var(--color-periwinkle)">
 		<h2 id="hello">{t.hello}</h2>
 		{#if lang === 'fr'}
 			<p class="text-strong">
