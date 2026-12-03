@@ -1,5 +1,5 @@
 {
-	"syncedAt": "2026-12-03T21:22:52.524Z",
+	"syncedAt": "2026-12-03T22:12:30.634Z",
 	"repos": [
 		{
 			"name": "www",
@@ -9,7 +9,7 @@
 			"language": "TypeScript",
 			"stars": 1,
 			"year": 2026,
-			"pushedAt": "2026-12-03T21:22:42Z"
+			"pushedAt": "2026-12-03T22:12:15Z"
 		},
 		{
 			"name": "mielwm",
@@ -273,6 +273,13 @@
 		}
 	],
 	"commits": [
+		{
+			"repo": "www",
+			"message": "feat: centered header, framed meadow under the hero, per-section highlight colors",
+			"sha": "20ec5de",
+			"url": "https://github.com/mielsense/www/commit/20ec5def206669b38f5d2306be0122ac38ab9cdf",
+			"date": "2026-12-03T22:12:10Z"
+		},
 		{
 			"repo": "www",
 			"message": "feat: redesign home page after the K exploration",
@@ -545,13 +552,6 @@
 			"sha": "c7c41c2",
 			"url": "https://github.com/mielsense/evilcharts-sv/commit/c7c41c2b933a9937ffd0178689f9de73387a1756",
 			"date": "2026-08-30T17:46:33Z"
-		},
-		{
-			"repo": "evilcharts-sv",
-			"message": "fix(charts): harden ECharts data contracts",
-			"sha": "c43b590",
-			"url": "https://github.com/mielsense/evilcharts-sv/commit/c43b59000d927b23773b72834703bd9b59a4561c",
-			"date": "2026-08-30T17:46:09Z"
 		}
 	],
 	"contributions": [
@@ -2397,7 +2397,7 @@
 		},
 		{
 			"date": "2026-12-03",
-			"count": 1,
+			"count": 2,
 			"level": 1
 		}
 	]
