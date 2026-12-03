@@ -2,6 +2,7 @@
 	import Contributions from '@/components/site/Contributions.svelte';
 	import Preview from '@/components/site/Preview.svelte';
 	import { copy, type Lang, type Row } from '@/copy';
+	import { commits } from '@/data/activity';
 	import github from '@/data/github.json';
 	import { site } from '@/data/site';
 
@@ -10,17 +11,23 @@
 
 	// real numbers from the daily GitHub sync, never typed by hand
 	const stars = new Map(github.repos.map((r) => [r.name, r.stars]));
-	const contributions = github.contributions.reduce((n, day) => n + day.count, 0);
 
+	/** The small print at the end of a row: "soon", stars, or what the row says itself. */
 	const meta = (row: Row) => {
+		if (row.card?.soon) return t.cards.soonShort;
+		const n = stars.get(row.name);
+		return n ? `★ ${n}` : row.meta;
+	};
+	/** The same, spelled out, at the foot of the row's hover card. */
+	const cardMeta = (row: Row) => {
 		if (row.card?.soon) return t.cards.soon;
 		const n = stars.get(row.name);
 		return n ? t.cards.stars(n) : undefined;
 	};
 
 	// blocks enter one after another on the first load, gaps closing up down the page
-	const delays = [60, 110, 150, 190, 220, 250, 270, 290];
-	const line = 'row -mx-2 flex min-w-0 flex-col gap-0.5 px-2 py-1.5 text-[17px] leading-[1.6] sm:flex-row sm:items-center sm:gap-4';
+	const delays = [60, 120, 170, 210, 250, 280];
+	const onpar = 'https://onpar.design';
 </script>
 
 <svelte:head>
@@ -28,117 +35,119 @@
 	<meta name="description" content={t.description} />
 </svelte:head>
 
-{#snippet link(href: string, label: string, title: string, text?: string)}
-	<Preview {href} card={{ title, text, side: 'bottom' }} class="prose-link">{label}</Preview>
+{#snippet link(href: string, label: string, title: string, text?: string, tint = '')}
+	<Preview {href} card={{ title, text, side: 'bottom' }} class="prose-link {tint}">{label}</Preview>
 {/snippet}
 
-{#snippet email(label: string)}
-	<Preview href="mailto:{site.email}" card={{ title: site.email, email: { copy: t.cards.copy, copied: t.cards.copied }, side: 'bottom' }} class="prose-link"
-		>{label}</Preview
+{#snippet email()}
+	<Preview href="mailto:{site.email}" card={{ title: site.email, email: { copy: t.cards.copy, copied: t.cards.copied }, side: 'bottom' }} class="prose-link text-periwinkle"
+		>{site.email}</Preview
 	>
 {/snippet}
 
 {#snippet reecall()}
-	<span class="whitespace-nowrap"
-		><svg class="glyph" viewBox="32 56 196 140" aria-hidden="true">
-			<g fill="#b251ff">
-				<ellipse cx="45" cy="125" rx="12" ry="32" />
-				<ellipse cx="90" cy="125" rx="18" ry="48" />
-				<ellipse cx="133" cy="125" rx="28" ry="67" />
-				<ellipse cx="176" cy="125" rx="17" ry="45" />
-				<ellipse cx="216" cy="125" rx="11" ry="25" />
-			</g></svg
-		>{@render link(site.work.url, site.work.name, site.work.name, t.work.rows[0].card?.text)}</span
-	>
+	{@render link(site.work.url, site.work.name, site.work.name, t.work.rows[0].card?.text, 'text-orange')}
 {/snippet}
 
-{#snippet svelte()}
-	<span class="whitespace-nowrap"
-		><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"
-			><path
-				fill="#ff3e00"
-				d="M10.354 21.125a4.44 4.44 0 0 1-4.765-1.767 4.109 4.109 0 0 1-.703-3.107 3.898 3.898 0 0 1 .134-.522l.105-.321.287.21a7.21 7.21 0 0 0 2.186 1.092l.208.063-.02.208a1.253 1.253 0 0 0 .226.83 1.337 1.337 0 0 0 1.435.533 1.231 1.231 0 0 0 .343-.15l5.59-3.562a1.164 1.164 0 0 0 .524-.778 1.242 1.242 0 0 0-.211-.937 1.338 1.338 0 0 0-1.435-.533 1.23 1.23 0 0 0-.343.15l-2.133 1.36a4.078 4.078 0 0 1-1.135.499 4.44 4.44 0 0 1-4.765-1.766 4.108 4.108 0 0 1-.702-3.108 3.855 3.855 0 0 1 1.742-2.582l5.589-3.563a4.072 4.072 0 0 1 1.135-.499 4.44 4.44 0 0 1 4.765 1.767 4.109 4.109 0 0 1 .703 3.107 3.943 3.943 0 0 1-.134.522l-.105.321-.286-.21a7.204 7.204 0 0 0-2.187-1.093l-.208-.063.02-.207a1.255 1.255 0 0 0-.226-.831 1.337 1.337 0 0 0-1.435-.532 1.231 1.231 0 0 0-.343.15L8.62 9.368a1.162 1.162 0 0 0-.524.778 1.24 1.24 0 0 0 .211.937 1.338 1.338 0 0 0 1.435.533 1.235 1.235 0 0 0 .344-.151l2.132-1.36a4.067 4.067 0 0 1 1.135-.498 4.44 4.44 0 0 1 4.765 1.766 4.108 4.108 0 0 1 .702 3.108 3.857 3.857 0 0 1-1.742 2.583l-5.589 3.562a4.072 4.072 0 0 1-1.135.499m10.358-17.95C18.484-.015 14.082-.96 10.9 1.068L5.31 4.63a6.412 6.412 0 0 0-2.896 4.295 6.753 6.753 0 0 0 .666 4.336 6.43 6.43 0 0 0-.96 2.396 6.833 6.833 0 0 0 1.168 5.167c2.229 3.19 6.63 4.135 9.812 2.108l5.59-3.562a6.41 6.41 0 0 0 2.896-4.295 6.756 6.756 0 0 0-.665-4.336 6.429 6.429 0 0 0 .958-2.396 6.831 6.831 0 0 0-1.167-5.168Z"
-			/></svg
-		>Svelte&nbsp;5</span
-	>
-{/snippet}
-
-{#snippet cells(row: Row)}
+{#snippet cells(row: Row, n: number | undefined, wide: boolean)}
+	{#if n !== undefined}<span class="w-7 shrink-0 tabular-nums sm:w-9">{n}</span>{/if}
 	<!-- names are the same in both languages, so they hold still when the language changes -->
-	<span class="vt text-strong" style:view-transition-name="name-{row.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}">{row.name}</span>
-	<span class="leader hidden min-w-6 flex-1 sm:block" aria-hidden="true"></span>
-	<span class="note truncate text-subtle tabular-nums sm:max-w-[62%] sm:text-right">{row.note}</span>
+	<span
+		class={['name vt shrink-0 truncate pe-3 text-strong', wide ? 'w-[120px] sm:w-[186px]' : 'w-[112px] sm:w-[150px]']}
+		style:view-transition-name="name-{row.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}">{row.name}</span
+	>
+	<span class="note min-w-0 flex-1 truncate">{row.note}</span>
+	{#if meta(row)}<span class={['shrink-0 ps-3 text-[15px] tabular-nums', row.card?.soon && 'text-amber']}>{meta(row)}</span>{/if}
 {/snippet}
 
-{#snippet list(id: string, label: string, rows: Row[], delay: number)}
-	<section class="flex flex-col gap-2" aria-labelledby={id}>
-		<h2 {id} class="reveal text-[15px] leading-[1.6] font-normal text-subtle" style:--delay="{delay}ms" style:--rise="6px">{label}</h2>
-		<ul class="flex flex-col">
-			{#each rows as row, i (row.name)}
-				<!-- each row a beat after the one above it -->
-				<li class="reveal" style:--delay="{delay + (i + 1) * 40}ms" style:--rise="6px">
-					{#if row.href}
-						<Preview href={row.href} card={{ title: row.name, text: row.card?.text, meta: meta(row), side: 'right' }} row class={line}>
-							{@render cells(row)}
-						</Preview>
-					{:else}
-						<div class={line}>{@render cells(row)}</div>
-					{/if}
-				</li>
-			{/each}
-		</ul>
+{#snippet list(rows: Row[], numbered: boolean, delay: number, gap: string)}
+	<ul class="flex flex-col {gap}">
+		{#each rows as row, i (row.name)}
+			<!-- each row a beat after the one above it -->
+			<li class="reveal" style:--delay="{delay + (i + 1) * 30}ms" style:--rise="6px">
+				{#if row.href}
+					<Preview href={row.href} card={{ title: row.name, text: row.card?.text, meta: cardMeta(row), side: 'right' }} row class="row flex items-baseline">
+						{@render cells(row, numbered ? i + 1 : undefined, !numbered)}
+					</Preview>
+				{:else}
+					<div class="row flex items-baseline">{@render cells(row, numbered ? i + 1 : undefined, !numbered)}</div>
+				{/if}
+			</li>
+		{/each}
+	</ul>
+{/snippet}
+
+<main class="flex flex-col">
+	<section class="flex flex-col items-center gap-[22px] pt-[72px] text-center sm:pt-[112px]">
+		<h1 class="reveal text-[20px] leading-[23px] font-medium tracking-[-0.02em] text-strong" style:--delay="{delays[0]}ms">
+			{t.hero.name} <span class="text-subtle">{t.hero.line}</span>
+		</h1>
+		<a
+			href={onpar}
+			target="_blank"
+			rel="noreferrer"
+			class="reveal press flex items-center gap-4 rounded-[18px] border border-hairline py-[13px] ps-[14px] pe-[22px] text-start text-[16px] leading-[24px] sm:gap-5"
+			style:--delay="{delays[0] + 40}ms"
+		>
+			<svg class="size-[38px] shrink-0" viewBox="0 0 72 72" aria-hidden="true">
+				<rect width="72" height="72" rx="16" fill="#EE2E3F" />
+				<rect x="15" y="19" width="32" height="34" rx="3" fill="#FFFFFF" fill-opacity="0.45" />
+				<rect x="50" y="13" width="7" height="46" rx="3.5" fill="#FFFFFF" />
+			</svg>
+			<span class="flex flex-col sm:flex-row sm:gap-5">
+				<span class="text-strong">{t.hero.pill}</span>
+				<span class="text-rose">onpar.design →</span>
+			</span>
+		</a>
 	</section>
-{/snippet}
 
-<main class="flex flex-col gap-14">
-	<div class="flex flex-col gap-7">
-		<div class="reveal flex items-center gap-3" style:--delay="{delays[0]}ms" style:--rise="8px">
-			<img src="/avatar-288.webp?v=20261001" alt="" width="48" height="48" class="vt size-[48px] rounded-full" style:view-transition-name="avatar" />
-			<div class="flex min-w-0 flex-col">
-				<h1 class="vt text-[17px] leading-[1.35] text-strong" style:view-transition-name="me">{site.name}</h1>
-				<p class="text-[15px] leading-[1.4] text-subtle">{t.role}</p>
-			</div>
-		</div>
+	<section class="flex flex-col gap-5 pt-[96px] sm:pt-[140px]">
+		{#if lang === 'fr'}
+			<p class="reveal" style:--delay="{delays[1]}ms">
+				<span class="text-strong">Je suis design engineer chez {@render reecall()},</span> où je construis le tableau de bord d’agents vocaux IA qui décrochent et passent
+				les appels des clients. Je fais aussi des applications web en freelance et j’étudie l’informatique à Epitech.
+			</p>
+			<p class="reveal" style:--delay="{delays[1] + 40}ms">
+				<span class="text-strong">Svelte, c’est ce que je connais le mieux.</span> Quand une bibliothèque que j’aime n’existe pas pour lui, je la porte. C’est comme
+				ça qu’ont commencé evilcharts-sv et coss-sv.
+			</p>
+		{:else}
+			<p class="reveal" style:--delay="{delays[1]}ms">
+				<span class="text-strong">I’m a design engineer at {@render reecall()},</span> where I build the dashboard for AI voice agents that answer and place customer
+				calls. I also take freelance web apps and study computer science at Epitech.
+			</p>
+			<p class="reveal" style:--delay="{delays[1] + 40}ms">
+				<span class="text-strong">Svelte is what I know best.</span> When a library I like doesn’t exist for it, I port it. That’s how evilcharts-sv and coss-sv
+				started.
+			</p>
+		{/if}
+	</section>
 
-		<div class="copy flex flex-col gap-5 text-[17px]">
-			{#if lang === 'fr'}
-				<p class="reveal" style:--delay="{delays[1]}ms" style:--rise="8px">
-					Je suis design engineer, en France. Je construis le tableau de bord client de {@render reecall()}, où des agents vocaux IA décrochent et passent
-					des appels. À côté, je suis freelance et je porte vers {@render svelte()} les bibliothèques d’interface que j’aime.
-				</p>
-				<p class="reveal" style:--delay="{delays[1] + 60}ms" style:--rise="8px">
-					Vous pouvez me joindre sur {@render link(site.github, 'GitHub', `@${site.handle}`, t.links.github(new Intl.NumberFormat('fr').format(contributions)))}, {@render link(site.x, 'X', `@${site.handle}`)} ou {@render email('par e-mail')},
-					ou {@render link(site.cal, 'réserver un appel', 'Réserver un appel', t.links.cal)}.
-				</p>
-			{:else}
-				<p class="reveal" style:--delay="{delays[1]}ms" style:--rise="8px">
-					I’m a design engineer in France. I build the customer dashboard at {@render reecall()}, where AI voice agents answer and place calls. On the side I
-					freelance and port the interface libraries I like to {@render svelte()}.
-				</p>
-				<p class="reveal" style:--delay="{delays[1] + 60}ms" style:--rise="8px">
-					You can reach me on {@render link(site.github, 'GitHub', `@${site.handle}`, t.links.github(new Intl.NumberFormat('en').format(contributions)))}, {@render link(site.x, 'X', `@${site.handle}`)} or {@render email('by email')}, or
-					{@render link(site.cal, 'book a call', 'Book a call', t.links.cal)}.
-				</p>
-			{/if}
-		</div>
-	</div>
+	<section class="flex flex-col gap-[14px] pt-[88px]" aria-labelledby="made">
+		<h2 id="made" class="reveal" style:--delay="{delays[2]}ms">{t.made.label}</h2>
+		{@render list(t.made.rows, true, delays[2], 'gap-[2px]')}
+	</section>
 
-	{@render list('work', t.work.label, t.work.rows, delays[2])}
-	{@render list('open-source', t.openSource.label, t.openSource.rows, delays[3])}
-	{@render list('projects', t.projects.label, t.projects.rows, delays[4])}
-	{#if t.events.rows.length}{@render list('events', t.events.label, t.events.rows, delays[5])}{/if}
-	{@render list('stack', t.stack.label, t.stack.rows, delays[6])}
-	<Contributions days={github.contributions} {lang} delay={delays[7]} />
+	<section class="flex flex-col gap-[14px] pt-[72px]" aria-labelledby="work">
+		<h2 id="work" class="reveal" style:--delay="{delays[3]}ms">{t.work.label}</h2>
+		{@render list(t.work.rows, false, delays[3], 'gap-2')}
+		<p class="reveal pt-[6px]" style:--delay="{delays[3] + 120}ms">{t.work.stack}</p>
+	</section>
+
+	<Contributions days={github.contributions} commits={commits.slice(0, 3)} {lang} delay={delays[4]} />
+
+	<section id="contact" class="reveal flex scroll-mt-8 flex-col gap-[17px] pt-[96px] leading-[26.6px]" style:--delay="{delays[5]}ms" aria-labelledby="hello">
+		<h2 id="hello">{t.hello}</h2>
+		{#if lang === 'fr'}
+			<p class="text-strong">
+				{@render email()}, ou {@render link(site.cal, 'un appel de 15 minutes sur Cal.com', 'Réserver un appel', t.links.cal)}. Je suis aussi sur
+				{@render link(site.github, 'GitHub', `@${site.handle}`)} et {@render link(site.x, 'X', `@${site.handle}`)}, sous le nom {site.handle}.
+			</p>
+		{:else}
+			<p class="text-strong">
+				{@render email()}, or {@render link(site.cal, 'a 15 minute call on Cal.com', 'Book a call', t.links.cal)}. I’m also on
+				{@render link(site.github, 'GitHub', `@${site.handle}`)} and {@render link(site.x, 'X', `@${site.handle}`)} as {site.handle}.
+			</p>
+		{/if}
+	</section>
 </main>
-
-
-<style>
-	/* a brand mark sitting on the text's cap height, like a letter */
-	.glyph {
-		display: inline-block;
-		height: 0.875em;
-		width: auto;
-		margin-inline-end: 0.3em;
-		vertical-align: -0.1em;
-	}
-</style>

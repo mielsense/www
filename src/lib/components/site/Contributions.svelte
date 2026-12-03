@@ -2,7 +2,8 @@
 	import { copy, type Lang } from '@/copy';
 
 	type Day = { date: string; count: number; level: number };
-	let { days, lang, delay }: { days: Day[]; lang: Lang; delay: number } = $props();
+	type Commit = { repo: string; message: string; date: string; url: string };
+	let { days, commits, lang, delay }: { days: Day[]; commits: Commit[]; lang: Lang; delay: number } = $props();
 	const t = $derived(copy[lang].graph);
 
 	/** Weeks show on a phone, counted back from today. The rest of the year joins from sm up. */
@@ -10,23 +11,16 @@
 
 	const asDate = (date: string) => new Date(`${date}T00:00:00Z`);
 	const number = $derived(new Intl.NumberFormat(lang));
-	const month = $derived(new Intl.DateTimeFormat(lang, { month: 'short', timeZone: 'UTC' }));
 	const long = $derived(new Intl.DateTimeFormat(lang, { month: 'long', day: 'numeric', timeZone: 'UTC' }));
+	const short = $derived(new Intl.DateTimeFormat(lang, { month: 'short', day: 'numeric', timeZone: 'UTC' }));
 	const total = $derived(days.reduce((n, d) => n + d.count, 0));
 
-	// Sunday-first columns, padded so the first day sits on its weekday; a month is named over the
-	// week its 1st falls in, except a sliver of a month at the very start, which would collide.
+	// Sunday-first columns, padded so the first day sits on its weekday
 	const pad = $derived(days.length ? asDate(days[0].date).getUTCDay() : 0);
 	const weeks = $derived.by(() => {
 		const slots: (Day | null)[] = [...Array(pad).fill(null), ...days];
-		const out: { days: (Day | null)[]; label?: string }[] = [];
-		for (let i = 0; i < slots.length; i += 7) {
-			const week = slots.slice(i, i + 7);
-			const first = week.find((d) => d && (out.length === 0 || asDate(d.date).getUTCDate() === 1));
-			out.push({ days: week, label: first ? month.format(asDate(first.date)) : undefined });
-		}
-		const next = out.findIndex((w, i) => i > 0 && w.label);
-		if (next > 0 && next < 3) out[0].label = undefined;
+		const out: (Day | null)[][] = [];
+		for (let i = 0; i < slots.length; i += 7) out.push(slots.slice(i, i + 7));
 		return out;
 	});
 
@@ -38,9 +32,8 @@
 	};
 </script>
 
-<section class="shell reveal mt-6 sm:mt-8" aria-labelledby="contributions" style:--delay="{delay}ms" style:--rise="6px">
-	<div class="inner flex flex-col gap-4 p-5 pb-12 max-sm:p-4 max-sm:pb-10">
-	<h2 id="contributions" class="text-[15px] leading-[1.4] font-normal text-subtle tabular-nums">
+<section class="reveal flex flex-col gap-4 pt-[72px]" aria-labelledby="contributions" style:--delay="{delay}ms" style:--rise="6px">
+	<h2 id="contributions" class="tabular-nums">
 		{#if hovered}
 			<span class="text-strong">{number.format(hovered.count)}</span> {t.day(hovered.count, long.format(asDate(hovered.date)))}
 		{:else}
@@ -51,8 +44,7 @@
 	<div class="graph flex gap-[3px]" role="img" aria-label="{number.format(total)} {t.total}" onpointerover={over} onpointerleave={() => (hovered = null)}>
 		{#each weeks as week, w (w)}
 			<div class={['flex min-w-0 flex-1 flex-col gap-[3px]', w < weeks.length - PHONE_WEEKS && 'max-sm:hidden']}>
-				<span class="h-5 text-[13px] leading-none whitespace-nowrap text-subtle" aria-hidden="true">{week.label ?? ''}</span>
-				{#each week.days as day, d (d)}
+				{#each week as day, d (d)}
 					{#if day}
 						<i class="cell" data-level={day.level} data-i={w * 7 + d - pad} class:on={hovered === day}></i>
 					{:else}
@@ -63,45 +55,40 @@
 		{/each}
 	</div>
 
-	<div class="flex items-center gap-1.5 text-[13px] leading-none text-subtle" aria-hidden="true">
-		{t.less}
-		{#each [0, 1, 2, 3, 4] as level (level)}<i class="cell size-2.5" data-level={level}></i>{/each}
-		{t.more}
-	</div>
-	</div>
+	{#if commits.length}
+		<ul class="flex flex-col gap-[6px] pt-2 text-[15px] leading-[21px]">
+			{#each commits as commit (commit.url)}
+				<li>
+					<a href={commit.url} target="_blank" rel="noreferrer" class="row flex items-baseline">
+						<span class="name w-[120px] shrink-0 truncate pe-3 text-strong sm:w-[186px]">{commit.repo}</span>
+						<span class="note min-w-0 flex-1 truncate">{commit.message}</span>
+						<span class="shrink-0 ps-3 tabular-nums">{short.format(new Date(commit.date))}</span>
+					</a>
+				</li>
+			{/each}
+		</ul>
+	{/if}
 </section>
 
 <style>
-	/* a card set in a tray, the tray's corner the card's plus the gap so the two curves stay parallel */
-	.shell {
-		padding: 4px;
-		border-radius: 20px;
-		border: 1px solid var(--color-hairline);
-		background: var(--color-fill);
-	}
-	.inner {
-		border-radius: 16px;
-		border: 1px solid var(--color-panel-edge);
-		background: var(--color-panel);
-		box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
-	}
+	/* the lavender of the garden's flowers, rising out of the empty cell's color (app.css) */
 	.cell {
 		display: block;
 		aspect-ratio: 1;
-		border-radius: 3px;
+		border-radius: 2px;
 		background: var(--color-fill);
 	}
 	.cell[data-level='1'] {
-		background: color-mix(in oklab, var(--color-strong) 20%, transparent);
+		background: var(--color-heat-1);
 	}
 	.cell[data-level='2'] {
-		background: color-mix(in oklab, var(--color-strong) 38%, transparent);
+		background: var(--color-heat-2);
 	}
 	.cell[data-level='3'] {
-		background: color-mix(in oklab, var(--color-strong) 62%, transparent);
+		background: var(--color-heat-3);
 	}
 	.cell[data-level='4'] {
-		background: var(--color-strong);
+		background: var(--color-lavender);
 	}
 	.cell.on {
 		outline: 1px solid var(--color-strong);

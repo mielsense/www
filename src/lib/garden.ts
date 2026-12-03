@@ -1,14 +1,12 @@
 /**
  * The ASCII garland at the foot of the page: vines across the width, leaves drawn with stroke
- * edges and flowers in the sea cats' coat colors. Every glyph sits on a faint tile of its own
- * color, like the cats in the sea.
+ * edges and flowers in the page's accent colors. Every glyph sits on a faint tile of its own
+ * color.
  *
  * `grow()` lays it out from a fixed seed, so the composition is the same on every visit.
  * `mountGarden(canvas)` draws it, sways leaves and flowers in a light wind, lets the pointer brush
  * through them, pauses off screen and holds still for reduced motion.
  */
-
-import { tweaks } from '@/tweaks.svelte';
 
 export const COLS = 184;
 export const ROWS = 32;
@@ -223,28 +221,22 @@ export const MIN_CELL = 3.75;
 
 export function mountGarden(canvas: HTMLCanvasElement) {
 	const ctx = canvas.getContext('2d')!;
-	// the tweaks pane can grow a different garden; it takes over from here
-	let g = garden, grown = DEFAULT_SEED;
+	let g = garden;
 	let bend = new Float32Array(0), speed = new Float32Array(0), phase = new Float32Array(0), anchor = new Float32Array(0);
 	// only the cells that hold something, grouped by color so the canvas changes fill as little as
 	// it can; and each tile's color as a string, built once per theme instead of every frame
 	let cells = new Int32Array(0);
 	let tileStyles: string[] = [];
-	function plant(next: Garden, seed: number) {
+	function plant(next: Garden) {
 		g = next;
-		grown = seed;
 		bend = new Float32Array(g.groups);
 		speed = new Float32Array(g.groups);
 		phase = Float32Array.from({ length: g.groups }, (_, i) => i * 2.39);
 		anchor = new Float32Array(g.groups);
 		for (let i = 0; i < g.ch.length; i++) if (g.group[i] >= 0) anchor[g.group[i]] = i % COLS;
 		cells = Int32Array.from(g.ch.flatMap((c, i) => (c === ' ' ? [] : [i]))).sort((a, b) => g.color[a] - g.color[b]);
-		// a different garden can be taller or shorter than the one the page reserved room for
-		const rows = g.bottom - g.top + 1;
-		canvas.style.aspectRatio = `${COLS * ASPECT} / ${rows}`;
-		canvas.style.minHeight = `${(rows * MIN_CELL) / ASPECT}px`;
 	}
-	plant(tweaks.seed === DEFAULT_SEED ? garden : grow(tweaks.seed), tweaks.seed);
+	plant(garden);
 	const still = matchMedia('(prefers-reduced-motion: reduce)');
 
 	let W = 0, H = 0, cw = 0, ch = 0, x0 = 0, tileAlpha = 1, raf = 0, last = 0, time = 0, visible = false;
@@ -278,10 +270,6 @@ export function mountGarden(canvas: HTMLCanvasElement) {
 	}
 
 	function draw() {
-		if (tweaks.seed !== grown) {
-			plant(grow(tweaks.seed), tweaks.seed);
-			resize();
-		}
 		ctx.clearRect(0, 0, W, H);
 		const { ch: glyphs, color, tile, group, reach } = g;
 		const gap = Math.max(0.5, cw * 0.12);
@@ -309,7 +297,7 @@ export function mountGarden(canvas: HTMLCanvasElement) {
 	function step(dt: number) {
 		time += dt;
 		for (let p = 0; p < g.groups; p++) {
-			const wind = tweaks.wind * (Math.sin(time * 0.9 + phase[p] + anchor[p] * 0.05) * 0.28 + Math.sin(time * 0.37 + phase[p] * 0.5) * 0.18);
+			const wind = (Math.sin(time * 0.9 + phase[p] + anchor[p] * 0.05) * 0.28 + Math.sin(time * 0.37 + phase[p] * 0.5) * 0.18);
 			speed[p] += (wind - bend[p]) * 16 * dt - speed[p] * 3.4 * dt;
 		}
 		if (pointer.vx !== 0) {

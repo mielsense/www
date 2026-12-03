@@ -9,71 +9,80 @@
 	src: url('/fonts/allo.woff2') format('woff2');
 }
 
-/* the full Allo, every axis (opsz, wght, ROND): only the tweaks pane's roundness slider asks for it */
-@font-face {
-	font-family: 'Allo Full';
-	font-style: normal;
-	font-weight: 100 900;
-	font-display: swap;
-	src: url('/fonts/allo-full.woff2') format('woff2');
-}
-
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Light is the inverse of dark: four inks (strong, default, subtle, faint), the page, hairlines and a
- * fill. The only color on the page is in the sea, the garden and the brand marks.
+ * Two grounds, off-white and green-black, with three inks on each (strong, subtle, faint). Color
+ * comes from the garden: each section of the page takes one of its flowers, warm at the top and
+ * cool near the garden (src/lib/garden.ts has the same hues).
  */
-@theme {
-	--font-sans: 'Allo', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+/* static: the page reads some of these only through var(), so Tailwind must always write them */
+@theme static {
+	/* Suisse Intl when it's installed or licensed as a webfont; Allo, which ships, otherwise */
+	--font-sans: 'Suisse Intl', 'Suisse Intl Trial', 'Allo', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 	--font-mono: 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
 
 	--color-page: #faf9f6;
-	--color-strong: #0c0d0d;
-	--color-default: #5b5b5b;
-	--color-subtle: #737373;
-	--color-faint: #9d9d9d;
-	--color-hairline: rgb(12 13 13 / 0.1);
-	--color-hairline-strong: rgb(12 13 13 / 0.22);
-	--color-fill: rgb(12 13 13 / 0.05);
+	--color-strong: #10120f;
+	--color-default: #4c5249;
+	--color-subtle: #676f63;
+	--color-faint: #c3c8bd;
+	--color-hairline: #e3e5de;
+	--color-fill: #eceee8;
 
+	--color-rose: #c8314f;
+	--color-orange: #b4500e;
+	--color-amber: #8f6100;
+	--color-lavender: #8064d6;
+	--color-periwinkle: #5c62e2;
+	/* the contribution graph: lavender rising out of the empty cell's fill */
+	--color-heat-1: #d1cce4;
+	--color-heat-2: #b6a9df;
+	--color-heat-3: #9b87db;
 
 	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
-	/* the spacing step the layout was tuned on (0.225rem = 3.6px, not Tailwind's 4px) */
+	/* the spacing step the email card was tuned on (0.225rem = 3.6px, not Tailwind's 4px) */
 	--spacing: 0.225rem;
 }
 
 .dark {
-	--color-page: #1c1c1c;
-	--color-strong: #f3f2f2;
-	--color-default: #a3a3a3;
-	--color-subtle: #8f8f8f;
-	--color-faint: #5d5d5d;
-	--color-hairline: rgb(255 255 255 / 0.08);
-	--color-hairline-strong: rgb(255 255 255 / 0.22);
-	--color-fill: rgb(255 255 255 / 0.045);
+	--color-page: #10120f;
+	--color-strong: #ecece8;
+	--color-default: #a9b0a5;
+	--color-subtle: #737b6f;
+	--color-faint: #3a4036;
+	--color-hairline: #262a24;
+	--color-fill: #1c201a;
 
+	--color-rose: #ff8a93;
+	--color-orange: #ff9646;
+	--color-amber: #ffc440;
+	--color-lavender: #c0a8f6;
+	--color-periwinkle: #969cff;
+	--color-heat-1: #3c3749;
+	--color-heat-2: #71648e;
+	--color-heat-3: #9786bf;
 }
 
-/* The floating card (the link previews): a lifted surface with a hairline edge and a short, soft
-   shadow. Its radius is a 14px control radius plus the 4px it sits in, plus the border. */
+/* The floating card (the link previews): a surface with a 1px edge, then a ring of page and a
+   second hairline around it, and a long soft shadow. */
 :root {
 	--color-panel: #ffffff;
-	--color-panel-edge: rgb(12 13 13 / 0.12);
-	--elevation-float: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 12px -4px rgb(0 0 0 / 0.08);
+	--color-panel-edge: #dcdfd6;
+	--elevation-float: 0 0 0 3px var(--color-page), 0 0 0 4px var(--color-hairline), 0 18px 44px rgb(0 0 0 / 0.1);
 }
 
 .dark {
-	--color-panel: #252525;
-	--color-panel-edge: rgb(243 242 242 / 0.14);
-	--elevation-float: 0 4px 12px -4px rgb(0 0 0 / 0.3);
+	--color-panel: #171a16;
+	--color-panel-edge: #2e332b;
+	--elevation-float: 0 0 0 3px #131611, 0 0 0 4px var(--color-hairline), 0 18px 44px rgb(0 0 0 / 0.5);
 }
 
 .float-card {
 	border: 1px solid var(--color-panel-edge);
-	border-radius: 19px;
+	border-radius: 13px;
 	background-color: var(--color-panel);
 	box-shadow: var(--elevation-float);
 }
@@ -93,29 +102,19 @@
 	body {
 		margin: 0;
 		background-color: var(--color-page);
-		color: var(--color-default);
+		color: var(--color-subtle);
 		font-family: var(--font-sans);
-		font-size: 15px;
-		line-height: 1.5;
-		letter-spacing: -0.005em;
+		font-size: 19px;
+		line-height: 27px;
+		letter-spacing: -0.01em;
 		font-synthesis-weight: none;
 		-webkit-tap-highlight-color: transparent;
-	}
-
-	img {
-		outline: 1px solid rgb(0 0 0 / 0.1);
-		outline-offset: -1px;
-	}
-
-	.dark img {
-		outline-color: rgb(255 255 255 / 0.1);
 	}
 
 	h1,
 	h2,
 	h3 {
-		color: var(--color-strong);
-		font-weight: 500;
+		font-weight: 400;
 		text-wrap: balance;
 	}
 
@@ -135,14 +134,11 @@
 	}
 }
 
-/* A link inside a sentence: strong ink on a faint underline that darkens on hover. */
+/* A link inside a sentence: a thin underline in a faded copy of its own color, full on hover. */
 .prose-link {
-	color: var(--color-strong);
-	font-weight: 500;
-	text-decoration: underline;
-	text-decoration-color: var(--color-hairline-strong);
-	text-decoration-thickness: 1px;
-	text-underline-offset: 4px;
+	text-decoration: underline 1px;
+	text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+	text-underline-position: from-font;
 	white-space: nowrap;
 
 	&:hover {
@@ -150,24 +146,17 @@
 	}
 }
 
-/* A line of a list: name, dotted leader, note. Hover is instant: rows are reached for, not watched. */
+/* A line of a list. Hover is instant: rows are reached for, not watched. */
 .row {
 	text-decoration: none;
 
-	& .leader {
-		height: 1px;
-		background-image: radial-gradient(circle, var(--color-faint) 0.6px, transparent 0.9px);
-		background-size: 4px 1px;
-		background-repeat: repeat-x;
-		opacity: 0.6;
-	}
-
-	&:is(a):is(:hover, :focus-visible) .leader {
-		opacity: 1;
+	&:is(a):is(:hover, :focus-visible) .name {
+		text-decoration: underline 1px var(--color-faint);
+		text-underline-position: from-font;
 	}
 
 	&:is(a):is(:hover, :focus-visible) .note {
-		color: var(--color-default);
+		color: var(--color-strong);
 	}
 }
 
@@ -219,8 +208,8 @@
 }
 
 /* Switching language cross-fades only the words that change. What reads the same in both languages
-   (the sea, the garden, the avatar, the names; marked .vt with a view-transition-name) is captured
-   on its own and holds still, since its old and new pictures are the same. */
+   (the garden, the names; marked .vt with a view-transition-name) is captured on its own and holds
+   still, since its old and new pictures are the same. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
 	animation-duration: 180ms;
@@ -247,50 +236,4 @@ html.theming::view-transition-new(root) {
 html.theming::view-transition-new(root) {
 	mask-size: 100% 100%;
 	mask-repeat: no-repeat;
-}
-
-/* Tweaks. The pane in the header writes these variables on <html> (src/lib/tweaks.svelte.ts); the
-   fallbacks are the site as designed. Unlayered, so they win over the utility classes. */
-:root {
-	--column: 50rem;
-}
-
-body {
-	font-family: var(--tweak-font, var(--font-sans));
-	font-variation-settings: var(--tweak-fvs, normal);
-	font-weight: var(--tweak-weight, 400);
-	letter-spacing: var(--tweak-tracking, -0.005em);
-}
-
-/* running text: the intro paragraphs */
-.copy {
-	line-height: var(--tweak-leading, 1.65);
-}
-
-/* the sea band, and the column that starts where the band fades out */
-.band {
-	height: var(--sea-height, 300px);
-}
-
-.below-sea {
-	padding-top: calc(var(--sea-height, 300px) - 32px);
-}
-
-@media (width >= 64rem) {
-	.band {
-		height: var(--sea-height, 440px);
-	}
-
-	.below-sea {
-		padding-top: calc(var(--sea-height, 440px) - 36px);
-	}
-}
-
-/* medium text stays one step above the body, whatever the body weight is */
-:is(h1, h2, h3, .font-medium, .prose-link):not(.font-normal) {
-	font-weight: calc(var(--tweak-weight, 400) + 100);
-}
-
-.tweak-zoom {
-	zoom: var(--tweak-size, 1);
 }
