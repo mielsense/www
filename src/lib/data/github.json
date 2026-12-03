@@ -1,5 +1,5 @@
 {
-	"syncedAt": "2026-12-03T06:27:22.472Z",
+	"syncedAt": "2026-12-03T21:22:52.524Z",
 	"repos": [
 		{
 			"name": "www",
@@ -9,7 +9,7 @@
 			"language": "TypeScript",
 			"stars": 1,
 			"year": 2026,
-			"pushedAt": "2026-12-02T01:26:57Z"
+			"pushedAt": "2026-12-03T21:22:42Z"
 		},
 		{
 			"name": "mielwm",
@@ -273,6 +273,13 @@
 		}
 	],
 	"commits": [
+		{
+			"repo": "www",
+			"message": "feat: redesign home page after the K exploration",
+			"sha": "1fe25ca",
+			"url": "https://github.com/mielsense/www/commit/1fe25ca7b2e7a5b81d8540e707e43ce8291d55f1",
+			"date": "2026-12-03T21:22:37Z"
+		},
 		{
 			"repo": "mielui",
 			"message": "feat(docs): redesign the home page (#30)",
@@ -545,13 +552,6 @@
 			"sha": "c43b590",
 			"url": "https://github.com/mielsense/evilcharts-sv/commit/c43b59000d927b23773b72834703bd9b59a4561c",
 			"date": "2026-08-30T17:46:09Z"
-		},
-		{
-			"repo": "evilcharts-sv",
-			"message": "fix(site): move docs header notch left",
-			"sha": "f7fe70b",
-			"url": "https://github.com/mielsense/evilcharts-sv/commit/f7fe70b00a53c339bb8a227133997b93fda87243",
-			"date": "2026-08-30T16:12:49Z"
 		}
 	],
 	"contributions": [
@@ -2397,8 +2397,8 @@
 		},
 		{
 			"date": "2026-12-03",
-			"count": 0,
-			"level": 0
+			"count": 1,
+			"level": 1
 		}
 	]
 }
