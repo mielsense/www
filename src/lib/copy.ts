@@ -26,7 +26,7 @@ export const copy = {
 		other: { lang: 'fr' as Lang, href: '/fr', label: 'fr', aria: 'Voir la version française' },
 		contact: 'contact',
 		theme: { aria: (dark: boolean) => `Switch to ${dark ? 'light' : 'dark'} theme` },
-		hero: { name: 'Mathis,', line: 'a design engineer who likes to build stuff.', pill: 'Building onpar, design review for PRs.' },
+		hero: { name: 'Mathis,', line: 'a design engineer who likes to build stuff.', now: 'Now building' },
 		made: {
 			label: 'Things I’ve made recently',
 			rows: [
@@ -49,10 +49,6 @@ export const copy = {
 			] as Row[],
 			stack: 'Svelte, TypeScript, React, Rust and Go. Tailwind and Motion. Supabase and PocketBase. Designed in Paper.'
 		},
-		graph: {
-			total: 'contributions in the last year',
-			day: (n: number, date: string) => `${n === 1 ? 'contribution' : 'contributions'} on ${date}`
-		},
 		hello: 'Say hello',
 		links: { cal: 'A 15 minute call, booked on Cal.com.' },
 		cards: { soon: 'In progress', soonShort: 'soon', stars: (n: number) => `${n} ${n === 1 ? 'star' : 'stars'}`, copy: 'Copy', copied: 'Copied' },
@@ -66,7 +62,7 @@ export const copy = {
 		other: { lang: 'en' as Lang, href: '/', label: 'en', aria: 'View the English version' },
 		contact: 'contact',
 		theme: { aria: (dark: boolean) => `Passer au thème ${dark ? 'clair' : 'sombre'}` },
-		hero: { name: 'Mathis,', line: 'un design engineer qui aime construire des choses.', pill: 'Je construis onpar, la revue de design des PR.' },
+		hero: { name: 'Mathis,', line: 'un design engineer qui aime construire des choses.', now: 'En ce moment,' },
 		made: {
 			label: 'Ce que j’ai fait récemment',
 			rows: [
@@ -88,10 +84,6 @@ export const copy = {
 				{ name: 'Epitech', note: 'Master en informatique', meta: 'étudiant', href: 'https://www.epitech.eu/', card: { text: 'École d’informatique en France.' } }
 			] as Row[],
 			stack: 'Svelte, TypeScript, React, Rust et Go. Tailwind et Motion. Supabase et PocketBase. Conçu dans Paper.'
-		},
-		graph: {
-			total: 'contributions sur l’année écoulée',
-			day: (n: number, date: string) => `${n === 1 ? 'contribution' : 'contributions'} le ${date}`
 		},
 		hello: 'Écrivez-moi',
 		links: { cal: 'Un appel de 15 minutes, réservé sur Cal.com.' },

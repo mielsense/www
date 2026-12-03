@@ -132,7 +132,7 @@
 <!-- outside the column, so the card's fixed position matches the links it points at -->
 <PreviewCard />
 
-<div class="mx-auto flex min-h-dvh max-w-[672px] flex-col px-4">
+<div class="mx-auto flex min-h-dvh max-w-[736px] flex-col px-4">
 	<!-- centered on the hero's axis: the wordmark, a hairline, then the links -->
 	<header class="reveal flex items-center justify-center gap-4 pt-4 text-[14px] leading-[18px] tracking-normal" style:--rise="0px" style:--duration="400ms">
 		<a href={home} class="vt flex min-h-11 items-center text-[15px] font-medium tracking-[-0.01em] text-strong" style:view-transition-name="wordmark" aria-current={path === home ? 'page' : undefined}>miel</a>

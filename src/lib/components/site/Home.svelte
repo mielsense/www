@@ -1,8 +1,6 @@
 <script lang="ts">
-	import Contributions from '@/components/site/Contributions.svelte';
 	import Preview from '@/components/site/Preview.svelte';
 	import { copy, type Lang, type Row } from '@/copy';
-	import { commits } from '@/data/activity';
 	import github from '@/data/github.json';
 	import { site } from '@/data/site';
 	import { meadow, mountGarden, MIN_CELL } from '@/garden';
@@ -60,7 +58,7 @@
 		style:view-transition-name="name-{row.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}">{row.name}</span
 	>
 	<span class="note min-w-0 flex-1 truncate">{row.note}</span>
-	{#if meta(row)}<span class={['shrink-0 ps-3 text-[15px] tabular-nums', row.card?.soon && 'text-amber']}>{meta(row)}</span>{/if}
+	{#if meta(row)}<span class={['shrink-0 ps-3 tabular-nums', row.card?.soon && 'text-amber']}>{meta(row)}</span>{/if}
 {/snippet}
 
 {#snippet list(rows: Row[], numbered: boolean, delay: number, gap: string)}
@@ -81,30 +79,21 @@
 {/snippet}
 
 <main class="flex flex-col">
-	<section class="flex flex-col items-center gap-[22px] pt-[72px] text-center sm:pt-[120px]" style:--hl="var(--color-rose)">
-		<h1 class="reveal text-[20px] leading-[23px] font-medium tracking-[-0.02em] text-strong" style:--delay="{delays[0]}ms">
+	<section class="flex flex-col items-center pt-[72px] text-center sm:pt-[120px]" style:--hl="var(--color-rose)">
+		<h1 class="reveal text-[20px] leading-[26px] font-medium tracking-[-0.02em] text-strong" style:--delay="{delays[0]}ms">
 			{t.hero.name} <span class="text-subtle">{t.hero.line}</span>
+			<!-- the current project, read as the end of the sentence rather than boxed apart -->
+			<span class="block text-subtle">
+				{t.hero.now}
+				<a href={onpar} target="_blank" rel="noreferrer" class="prose-link ms-[3px] text-rose"
+					><svg class="me-[7px] inline size-[18px] -translate-y-px align-[-3px]" viewBox="0 0 72 72" aria-hidden="true">
+						<rect width="72" height="72" rx="18" fill="#EE2E3F" />
+						<rect x="15" y="19" width="32" height="34" rx="3" fill="#FFFFFF" fill-opacity="0.45" />
+						<rect x="50" y="13" width="7" height="46" rx="3.5" fill="#FFFFFF" />
+					</svg>onpar</a
+				>.
+			</span>
 		</h1>
-		<a
-			href={onpar}
-			target="_blank"
-			rel="noreferrer"
-			class="reveal press rounded-[24px] border border-fill bg-well p-[6px]"
-			style:--delay="{delays[0] + 40}ms"
-		>
-			<!-- the same double card as the meadow's frame below -->
-			<span class="flex items-center gap-4 rounded-[18px] border border-hairline bg-screen py-[13px] ps-[14px] pe-[22px] text-start text-[16px] leading-[24px] sm:gap-5">
-			<svg class="size-[38px] shrink-0" viewBox="0 0 72 72" aria-hidden="true">
-				<rect width="72" height="72" rx="16" fill="#EE2E3F" />
-				<rect x="15" y="19" width="32" height="34" rx="3" fill="#FFFFFF" fill-opacity="0.45" />
-				<rect x="50" y="13" width="7" height="46" rx="3.5" fill="#FFFFFF" />
-			</svg>
-			<span class="flex flex-col sm:flex-row sm:gap-5">
-				<span class="text-strong">{t.hero.pill}</span>
-				<span class="text-rose">onpar.design →</span>
-			</span>
-			</span>
-		</a>
 	</section>
 
 	<!-- wider than the column, like a product shot under a hero -->
@@ -156,8 +145,6 @@
 		{@render list(t.work.rows, false, delays[3], 'gap-2')}
 		<p class="reveal pt-[6px]" style:--delay="{delays[3] + 120}ms">{t.work.stack}</p>
 	</section>
-
-	<Contributions days={github.contributions} commits={commits.slice(0, 3)} {lang} delay={delays[4]} />
 
 	<section id="contact" class="reveal flex scroll-mt-8 flex-col gap-[17px] pt-[96px] leading-[26.6px]" style:--delay="{delays[5]}ms" aria-labelledby="hello" style:--hl="var(--color-periwinkle)">
 		<h2 id="hello">{t.hello}</h2>

@@ -39,10 +39,6 @@
 	/* the frame the meadow sits in: a well, and the screen inside it */
 	--color-well: #f1f2ec;
 	--color-screen: #f6f6f2;
-	/* the contribution graph: lavender rising out of the empty cell's fill */
-	--color-heat-1: #d1cce4;
-	--color-heat-2: #b6a9df;
-	--color-heat-3: #9b87db;
 
 	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -68,9 +64,6 @@
 	--color-pink: #ffaac8;
 	--color-well: #121411;
 	--color-screen: #141713;
-	--color-heat-1: #3c3749;
-	--color-heat-2: #71648e;
-	--color-heat-3: #9786bf;
 }
 
 /* The floating card (the link previews): a surface with a 1px edge, then a ring of page and a
