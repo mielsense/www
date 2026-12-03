@@ -1,5 +1,5 @@
 {
-	"syncedAt": "2026-12-03T22:12:30.634Z",
+	"syncedAt": "2026-12-03T22:17:26.883Z",
 	"repos": [
 		{
 			"name": "www",
@@ -9,7 +9,7 @@
 			"language": "TypeScript",
 			"stars": 1,
 			"year": 2026,
-			"pushedAt": "2026-12-03T22:12:15Z"
+			"pushedAt": "2026-12-03T22:17:15Z"
 		},
 		{
 			"name": "mielwm",
@@ -273,6 +273,13 @@
 		}
 	],
 	"commits": [
+		{
+			"repo": "www",
+			"message": "feat: onpar in the hero sentence, wider column, one type size in lists, drop the contribution graph",
+			"sha": "0fa5981",
+			"url": "https://github.com/mielsense/www/commit/0fa598143730678eb4d9b00867767b93ddf66058",
+			"date": "2026-12-03T22:17:12Z"
+		},
 		{
 			"repo": "www",
 			"message": "feat: centered header, framed meadow under the hero, per-section highlight colors",
@@ -545,13 +552,6 @@
 			"sha": "af287c7",
 			"url": "https://github.com/mielsense/evilcharts-sv/commit/af287c7a9847af4b409c6105b628b3c7f362b5f9",
 			"date": "2026-08-30T17:46:48Z"
-		},
-		{
-			"repo": "evilcharts-sv",
-			"message": "refactor(site): harden registry and docs delivery",
-			"sha": "c7c41c2",
-			"url": "https://github.com/mielsense/evilcharts-sv/commit/c7c41c2b933a9937ffd0178689f9de73387a1756",
-			"date": "2026-08-30T17:46:33Z"
 		}
 	],
 	"contributions": [
@@ -2397,7 +2397,7 @@
 		},
 		{
 			"date": "2026-12-03",
-			"count": 2,
+			"count": 3,
 			"level": 1
 		}
 	]
