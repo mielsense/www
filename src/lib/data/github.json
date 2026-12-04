@@ -1,16 +1,6 @@
 {
-	"syncedAt": "2026-12-04T14:26:39.454Z",
+	"syncedAt": "2026-12-04T15:44:06.749Z",
 	"repos": [
-		{
-			"name": "mielui",
-			"description": "Tasteful svelte 5 component library",
-			"url": "https://github.com/mielsense/mielui",
-			"homepage": "https://ui.miel.my",
-			"language": "Svelte",
-			"stars": 5,
-			"year": 2026,
-			"pushedAt": "2026-12-04T14:26:18Z"
-		},
 		{
 			"name": "www",
 			"description": "Portfolio website",
@@ -19,37 +9,7 @@
 			"language": "TypeScript",
 			"stars": 1,
 			"year": 2026,
-			"pushedAt": "2026-12-04T09:09:17Z"
-		},
-		{
-			"name": "mielwm",
-			"description": "A tiling window manager for macOS that keeps every window on one endless canvas.",
-			"url": "https://github.com/mielsense/mielwm",
-			"homepage": "https://wm.miel.my",
-			"language": "Swift",
-			"stars": 0,
-			"year": 2026,
-			"pushedAt": "2026-12-01T06:41:42Z"
-		},
-		{
-			"name": "evilcharts-sv",
-			"description": "Animated Svelte 5 chart components with LayerChart and Apache ECharts providers, installed through shadcn-svelte.",
-			"url": "https://github.com/mielsense/evilcharts-sv",
-			"homepage": "https://charts.miel.my",
-			"language": "Svelte",
-			"stars": 29,
-			"year": 2026,
-			"pushedAt": "2026-11-23T05:25:37Z"
-		},
-		{
-			"name": "coss-sv",
-			"description": "Unofficial high-fidelity Svelte 5 port of COSS UI, built on Shards UI.",
-			"url": "https://github.com/mielsense/coss-sv",
-			"homepage": "https://coss.miel.my",
-			"language": "Svelte",
-			"stars": 16,
-			"year": 2026,
-			"pushedAt": "2026-11-23T05:23:26Z"
+			"pushedAt": "2026-12-04T15:43:54Z"
 		},
 		{
 			"name": "mielsense",
@@ -59,7 +19,47 @@
 			"language": null,
 			"stars": 0,
 			"year": 2026,
-			"pushedAt": "2026-10-27T19:44:17Z"
+			"pushedAt": "2026-12-04T15:39:07Z"
+		},
+		{
+			"name": "mielui",
+			"description": "Tasteful svelte 5 component library",
+			"url": "https://github.com/mielsense/mielui",
+			"homepage": "https://ui.miel.design",
+			"language": "Svelte",
+			"stars": 5,
+			"year": 2026,
+			"pushedAt": "2026-12-04T15:18:21Z"
+		},
+		{
+			"name": "mielwm",
+			"description": "A tiling window manager for macOS that keeps every window on one endless canvas.",
+			"url": "https://github.com/mielsense/mielwm",
+			"homepage": "https://wm.miel.design",
+			"language": "Swift",
+			"stars": 0,
+			"year": 2026,
+			"pushedAt": "2026-12-01T06:41:42Z"
+		},
+		{
+			"name": "evilcharts-sv",
+			"description": "Animated Svelte 5 chart components with LayerChart and Apache ECharts providers, installed through shadcn-svelte.",
+			"url": "https://github.com/mielsense/evilcharts-sv",
+			"homepage": "https://charts.miel.design",
+			"language": "Svelte",
+			"stars": 29,
+			"year": 2026,
+			"pushedAt": "2026-11-23T05:25:37Z"
+		},
+		{
+			"name": "coss-sv",
+			"description": "Unofficial high-fidelity Svelte 5 port of COSS UI, built on Shards UI.",
+			"url": "https://github.com/mielsense/coss-sv",
+			"homepage": "https://coss.miel.design",
+			"language": "Svelte",
+			"stars": 16,
+			"year": 2026,
+			"pushedAt": "2026-11-23T05:23:26Z"
 		},
 		{
 			"name": "qali",
@@ -75,7 +75,7 @@
 			"name": "sileo-svelte",
 			"description": "An opinionated, physics-based toast component",
 			"url": "https://github.com/mielsense/sileo-svelte",
-			"homepage": "https://sileo.miel.my",
+			"homepage": "https://sileo.miel.design",
 			"language": "TypeScript",
 			"stars": 7,
 			"year": 2026,
@@ -274,6 +274,34 @@
 	],
 	"commits": [
 		{
+			"repo": "www",
+			"message": "chore: move urls from miel.my to miel.design",
+			"sha": "7a516f7",
+			"url": "https://github.com/mielsense/www/commit/7a516f771ede4a418bd2c011add80141bbfc993c",
+			"date": "2026-12-04T15:43:49Z"
+		},
+		{
+			"repo": "mielui",
+			"message": "feat(theme)!: make Manrope the default sans font",
+			"sha": "9d2d687",
+			"url": "https://github.com/mielsense/mielui/commit/9d2d6874bb5e66cc17ed83f1654c3dd880d97c19",
+			"date": "2026-12-04T15:17:05Z"
+		},
+		{
+			"repo": "mielui",
+			"message": "fix(docs): match sidebar hover to the current-page pill and default to Manrope",
+			"sha": "e89460d",
+			"url": "https://github.com/mielsense/mielui/commit/e89460da0e603dde065e1f4ef3f4423b58346a0d",
+			"date": "2026-12-04T15:07:34Z"
+		},
+		{
+			"repo": "mielui",
+			"message": "chore(release): v0.5.0 (#35)",
+			"sha": "b717271",
+			"url": "https://github.com/mielsense/mielui/commit/b71727153220cf2ed6a95c6cf45fc7dad33c51b5",
+			"date": "2026-12-04T14:34:01Z"
+		},
+		{
 			"repo": "mielui",
 			"message": "test(dropdown-menu): drop a test that depended on animation timing (#36)",
 			"sha": "1fbabbc",
@@ -328,13 +356,6 @@
 			"sha": "20ec5de",
 			"url": "https://github.com/mielsense/www/commit/20ec5def206669b38f5d2306be0122ac38ab9cdf",
 			"date": "2026-12-03T22:12:10Z"
-		},
-		{
-			"repo": "www",
-			"message": "feat: redesign home page after the K exploration",
-			"sha": "1fe25ca",
-			"url": "https://github.com/mielsense/www/commit/1fe25ca7b2e7a5b81d8540e707e43ce8291d55f1",
-			"date": "2026-12-03T21:22:37Z"
 		},
 		{
 			"repo": "mielui",
@@ -412,27 +433,6 @@
 			"sha": "2c2579d",
 			"url": "https://github.com/mielsense/mielwm/commit/2c2579d518e69f898e350f980869bcad10f14172",
 			"date": "2026-11-01T23:51:40Z"
-		},
-		{
-			"repo": "mielui",
-			"message": "fix(theme): apply dark-mode theme colors over the default dark palette",
-			"sha": "2556f7b",
-			"url": "https://github.com/mielsense/mielui/commit/2556f7b1571c600c44d394f66b7c851d34f29a2b",
-			"date": "2026-10-30T00:41:31Z"
-		},
-		{
-			"repo": "mielui",
-			"message": "chore(release): v0.4.0 (#29)",
-			"sha": "b7bdb26",
-			"url": "https://github.com/mielsense/mielui/commit/b7bdb26b4ef9f2801a7ddbd7e1baa693b24c7334",
-			"date": "2026-10-28T14:24:20Z"
-		},
-		{
-			"repo": "mielui",
-			"message": "feat(docs)!: redesign the docs and make the default theme flat (#28)",
-			"sha": "caa356c",
-			"url": "https://github.com/mielsense/mielui/commit/caa356c0b12f36e42071d0192cec2fb4a8600dfb",
-			"date": "2026-10-28T14:04:08Z"
 		},
 		{
 			"repo": "qali",
