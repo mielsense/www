@@ -1,6 +1,16 @@
 {
-	"syncedAt": "2026-12-04T09:09:16.610Z",
+	"syncedAt": "2026-12-04T14:26:39.454Z",
 	"repos": [
+		{
+			"name": "mielui",
+			"description": "Tasteful svelte 5 component library",
+			"url": "https://github.com/mielsense/mielui",
+			"homepage": "https://ui.miel.my",
+			"language": "Svelte",
+			"stars": 5,
+			"year": 2026,
+			"pushedAt": "2026-12-04T14:26:18Z"
+		},
 		{
 			"name": "www",
 			"description": "Portfolio website",
@@ -9,7 +19,7 @@
 			"language": "TypeScript",
 			"stars": 1,
 			"year": 2026,
-			"pushedAt": "2026-12-04T09:09:06Z"
+			"pushedAt": "2026-12-04T09:09:17Z"
 		},
 		{
 			"name": "mielwm",
@@ -40,16 +50,6 @@
 			"stars": 16,
 			"year": 2026,
 			"pushedAt": "2026-11-23T05:23:26Z"
-		},
-		{
-			"name": "mielui",
-			"description": "Tasteful svelte 5 component library",
-			"url": "https://github.com/mielsense/mielui",
-			"homepage": "https://ui.miel.my",
-			"language": "Svelte",
-			"stars": 5,
-			"year": 2026,
-			"pushedAt": "2026-11-17T20:50:43Z"
 		},
 		{
 			"name": "mielsense",
@@ -274,6 +274,34 @@
 	],
 	"commits": [
 		{
+			"repo": "mielui",
+			"message": "test(dropdown-menu): drop a test that depended on animation timing (#36)",
+			"sha": "1fbabbc",
+			"url": "https://github.com/mielsense/mielui/commit/1fbabbcdd4800b7e4f452c6894baae6838a89812",
+			"date": "2026-12-04T14:25:54Z"
+		},
+		{
+			"repo": "mielui",
+			"message": "style(docs): make page prose one size larger",
+			"sha": "3216645",
+			"url": "https://github.com/mielsense/mielui/commit/32166452018c2e5643005fcb991ace99c2aaeb8a",
+			"date": "2026-12-04T14:10:04Z"
+		},
+		{
+			"repo": "mielui",
+			"message": "feat(components)!: build on ui-sdk instead of Bits UI (#33)",
+			"sha": "dfac458",
+			"url": "https://github.com/mielsense/mielui/commit/dfac45812eb0d4e092a0de61cb8f3ce66842713a",
+			"date": "2026-12-04T13:57:29Z"
+		},
+		{
+			"repo": "mielui",
+			"message": "fix(deps): patch tar, ws, cross-spawn and effect for audit advisories (#34)",
+			"sha": "2e092ec",
+			"url": "https://github.com/mielsense/mielui/commit/2e092ece86e7ee585b962b1995478bf80fa6ce47",
+			"date": "2026-12-04T13:41:03Z"
+		},
+		{
 			"repo": "www",
 			"message": "feat: a bee-catching, flower-planting meadow, and \"available for work\" in the footer",
 			"sha": "d8bf9f6",
@@ -405,34 +433,6 @@
 			"sha": "caa356c",
 			"url": "https://github.com/mielsense/mielui/commit/caa356c0b12f36e42071d0192cec2fb4a8600dfb",
 			"date": "2026-10-28T14:04:08Z"
-		},
-		{
-			"repo": "mielui",
-			"message": "fix(docs): keep fast scrolling painted by clipping the shell plate round (#27)",
-			"sha": "27f8ef7",
-			"url": "https://github.com/mielsense/mielui/commit/27f8ef729978ceb2926eccf056a02ccfb8ad578e",
-			"date": "2026-10-24T00:48:10Z"
-		},
-		{
-			"repo": "mielui",
-			"message": "fix(docs): render catalog previews with the page (#26)",
-			"sha": "bc59b59",
-			"url": "https://github.com/mielsense/mielui/commit/bc59b599a260fbb56658651b4425f7563d2b7c43",
-			"date": "2026-10-24T00:44:08Z"
-		},
-		{
-			"repo": "mielui",
-			"message": "fix(docs): load the next page in full after a deploy",
-			"sha": "2681949",
-			"url": "https://github.com/mielsense/mielui/commit/2681949a4aba31535a6eb5d13829712ba28e5521",
-			"date": "2026-10-21T00:18:40Z"
-		},
-		{
-			"repo": "mielui",
-			"message": "perf(docs): stop scroll fades from restyling the whole page each frame",
-			"sha": "b7147f9",
-			"url": "https://github.com/mielsense/mielui/commit/b7147f9f7bd9e6404ab10b05a40c2d5ab16cfcde",
-			"date": "2026-10-21T00:15:26Z"
 		},
 		{
 			"repo": "qali",
