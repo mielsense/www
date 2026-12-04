@@ -1,4 +1,4 @@
-# miel.my
+# miel.design
 
 Personal site for [@mielsense](https://github.com/mielsense). SvelteKit on Vercel, Tailwind v4, every page prerendered.
 
@@ -48,7 +48,7 @@ pnpm sync      # refresh src/lib/data/github.json from the GitHub API
 
 ## Shipping
 
-- Site URL is `https://miel.my`, set once in `data/site.ts` and used for canonical, Open Graph, JSON-LD, the sitemap and the feed.
+- Site URL is `https://miel.design`, set once in `data/site.ts` and used for canonical, Open Graph, JSON-LD, the sitemap and the feed.
 - `static/og.png` is the share card: the home page itself, dark, at 1200 × 630, with the header links and everything below the intro hidden and `:root { --sea-height: 290px; --tweak-size: 1.55; --column: 66rem }` forced, captured on a frame where the cats are in view. Regenerate it if the portrait or intro changes, and bump the image version in the layout.
 - Vercel Web Analytics is wired in the root layout. Turn on Analytics for the project in the Vercel dashboard.
 - Deploy through the Vercel Git integration so the sync workflow's commits redeploy. The adapter pins the Node 22 runtime.

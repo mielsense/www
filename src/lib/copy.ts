@@ -10,13 +10,13 @@ export type Row = { name: string; note: string; meta?: string; href?: string; ca
 
 const projects = {
 	benky: { name: 'benky', href: 'https://benky.space', meta: 'benky.space' },
-	evilcharts: { name: 'evilcharts-sv', href: 'https://charts.miel.my' },
-	coss: { name: 'coss-sv', href: 'https://coss.miel.my' },
+	evilcharts: { name: 'evilcharts-sv', href: 'https://charts.miel.design' },
+	coss: { name: 'coss-sv', href: 'https://coss.miel.design' },
 	onpar: { name: 'onpar', href: 'https://onpar.design' },
-	sileo: { name: 'sileo-svelte', href: 'https://sileo.miel.my' },
-	mielui: { name: 'mielui', href: 'https://ui.miel.my' },
+	sileo: { name: 'sileo-svelte', href: 'https://sileo.miel.design' },
+	mielui: { name: 'mielui', href: 'https://ui.miel.design' },
 	qali: { name: 'qali', href: 'https://github.com/mielsense/qali', meta: 'macOS' },
-	mielwm: { name: 'mielwm', href: 'https://wm.miel.my', meta: 'v0.1.3' }
+	mielwm: { name: 'mielwm', href: 'https://wm.miel.design', meta: 'v0.1.3' }
 };
 
 export const copy = {

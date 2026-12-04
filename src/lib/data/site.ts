@@ -1,5 +1,5 @@
 export const site = {
-	url: 'https://miel.my',
+	url: 'https://miel.design',
 	name: 'Mathis',
 	description: 'Mathis, design engineer at Reecall. On the side he makes Svelte 5 libraries and other projects.',
 	work: {

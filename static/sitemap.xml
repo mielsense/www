@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 	<url>
-		<loc>https://miel.my/</loc>
-		<xhtml:link rel="alternate" hreflang="fr" href="https://miel.my/fr" />
+		<loc>https://miel.design/</loc>
+		<xhtml:link rel="alternate" hreflang="fr" href="https://miel.design/fr" />
 		<changefreq>weekly</changefreq>
 	</url>
 	<url>
-		<loc>https://miel.my/fr</loc>
-		<xhtml:link rel="alternate" hreflang="en" href="https://miel.my/" />
+		<loc>https://miel.design/fr</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://miel.design/" />
 		<changefreq>weekly</changefreq>
 	</url>
 </urlset>
