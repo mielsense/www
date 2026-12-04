@@ -1,26 +1,23 @@
 <script lang="ts">
 	import Preview from '@/components/site/Preview.svelte';
 	import { copy, type Lang, type Row } from '@/copy';
-	import github from '@/data/github.json';
 	import { site } from '@/data/site';
 	import { meadow, mountGarden, MIN_CELL } from '@/garden';
 
-	let { lang }: { lang: Lang } = $props();
+	// stars are real numbers from the daily GitHub sync (see +layout.server.ts), never typed by hand
+	let { lang, stars }: { lang: Lang; stars: Record<string, number> } = $props();
 	const t = $derived(copy[lang]);
-
-	// real numbers from the daily GitHub sync, never typed by hand
-	const stars = new Map(github.repos.map((r) => [r.name, r.stars]));
 
 	/** The small print at the end of a row: "soon", stars, or what the row says itself. */
 	const meta = (row: Row) => {
 		if (row.card?.soon) return t.cards.soonShort;
-		const n = stars.get(row.name);
+		const n = stars[row.name];
 		return n ? `★ ${n}` : row.meta;
 	};
 	/** The same, spelled out, at the foot of the row's hover card. */
 	const cardMeta = (row: Row) => {
 		if (row.card?.soon) return t.cards.soon;
-		const n = stars.get(row.name);
+		const n = stars[row.name];
 		return n ? t.cards.stars(n) : undefined;
 	};
 
@@ -29,6 +26,8 @@
 	const onpar = 'https://onpar.design';
 	const mountMeadow = (canvas: HTMLCanvasElement) => mountGarden(canvas, meadow);
 	const meadowRows = meadow.bottom - meadow.top + 1;
+	// the tool logos live in one cached sprite (static/logos.svg); all are 16px squares but Motion's wordmark-wide mark
+	const logoWidth: Record<string, number> = { Motion: 31 };
 </script>
 
 <svelte:head>
@@ -80,7 +79,7 @@
 
 <main class="flex flex-col">
 	<section class="flex flex-col items-center pt-[72px] text-center sm:pt-[120px]" style:--hl="var(--color-rose)">
-		<h1 class="reveal text-[20px] leading-[26px] font-medium tracking-[-0.02em] text-strong" style:--delay="{delays[0]}ms">
+		<h1 class="reveal text-strong" style:--delay="{delays[0]}ms">
 			{t.hero.name} <span class="text-subtle">{t.hero.line}</span>
 			<!-- the current project, read as the end of the sentence rather than boxed apart -->
 			<span class="block text-subtle">
@@ -116,8 +115,8 @@
 	<section class="flex flex-col gap-5 pt-[72px] sm:pt-[96px]" style:--hl="var(--color-orange)">
 		{#if lang === 'fr'}
 			<p class="reveal" style:--delay="{delays[1]}ms">
-				<span class="text-strong">Je suis design engineer chez {@render reecall()},</span> où je construis le tableau de bord d’agents vocaux IA qui décrochent et passent
-				les appels des clients. Je fais aussi des applications web en freelance et j’étudie l’informatique à Epitech.
+				<span class="text-strong">Je suis design engineer chez {@render reecall()},</span> la plateforme d’IA vocale en temps réel avec laquelle les entreprises créent et font
+				tourner leurs agents téléphoniques. J’y façonne des interfaces soignées et j’affine les IA derrière. Je suis aussi freelance et j’étudie l’informatique à Epitech.
 			</p>
 			<p class="reveal" style:--delay="{delays[1] + 40}ms">
 				<span class="text-strong">Svelte, c’est ce que je connais le mieux.</span> Quand une bibliothèque que j’aime n’existe pas pour lui, je la porte. C’est comme
@@ -125,8 +124,8 @@
 			</p>
 		{:else}
 			<p class="reveal" style:--delay="{delays[1]}ms">
-				<span class="text-strong">I’m a design engineer at {@render reecall()},</span> where I build the dashboard for AI voice agents that answer and place customer
-				calls. I also take freelance web apps and study computer science at Epitech.
+				<span class="text-strong">I’m a design engineer at {@render reecall()},</span> the real-time voice AI platform companies use to build and run their phone agents.
+				I craft its interfaces and tune the AI behind them. I also freelance and study computer science at Epitech.
 			</p>
 			<p class="reveal" style:--delay="{delays[1] + 40}ms">
 				<span class="text-strong">Svelte is what I know best.</span> When a library I like doesn’t exist for it, I port it. That’s how evilcharts-sv and coss-sv
@@ -143,7 +142,18 @@
 	<section class="flex flex-col gap-[14px] pt-[72px]" aria-labelledby="work" style:--hl="var(--color-pink)">
 		<h2 id="work" class="reveal" style:--delay="{delays[3]}ms">{t.work.label}</h2>
 		{@render list(t.work.rows, false, delays[3], 'gap-2')}
-		<p class="reveal pt-[6px]" style:--delay="{delays[3] + 120}ms">{t.work.stack}</p>
+	</section>
+
+	<section class="flex flex-col gap-[14px] pt-[72px]" aria-labelledby="stack" style:--hl="var(--color-lavender)">
+		<h2 id="stack" class="reveal" style:--delay="{delays[4]}ms">{t.stack.label}</h2>
+		<ul class="reveal flex flex-wrap gap-x-5 gap-y-1" style:--delay="{delays[4] + 30}ms" style:--rise="6px">
+			{#each t.stack.tools as tool (tool)}
+				<li class="inline-flex items-center gap-2">
+					<svg class="h-4 shrink-0 text-strong" style:width="{logoWidth[tool] ?? 16}px" fill="currentColor" aria-hidden="true"><use href="/logos.svg#{tool.toLowerCase()}" /></svg>{tool}
+				</li>
+			{/each}
+			<li>{t.stack.more}</li>
+		</ul>
 	</section>
 
 	<section id="contact" class="reveal flex scroll-mt-8 flex-col gap-[17px] pt-[96px] leading-[26.6px]" style:--delay="{delays[5]}ms" aria-labelledby="hello" style:--hl="var(--color-periwinkle)">

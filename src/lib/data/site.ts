@@ -4,8 +4,7 @@ export const site = {
 	description: 'Mathis, design engineer at Reecall. On the side he makes Svelte 5 libraries and other projects.',
 	work: {
 		name: 'Reecall',
-		url: 'https://reecall.com/',
-		description: 'AI voice agents that answer and place customer calls. Full-stack there since 2023.'
+		url: 'https://reecall.com/'
 	},
 	handle: 'mielsense',
 	email: 'mielsense@proton.me',

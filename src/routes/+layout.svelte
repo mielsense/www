@@ -8,14 +8,13 @@
 	import { COLS, GARDEN_ROWS, MIN_CELL, mountGarden } from '@/garden';
 	import Preview from '@/components/site/Preview.svelte';
 	import PreviewCard from '@/components/site/PreviewCard.svelte';
-	import { commits } from '@/data/activity';
 	import { copy, langOf } from '@/copy';
 	import { site } from '@/data/site';
 	import { theme } from '@/theme.svelte';
 
 	injectAnalytics({ mode: dev ? 'development' : 'production' });
 
-	let { children } = $props();
+	let { children, data } = $props();
 
 	const path = $derived(page.url.pathname.replace(/\/$/, '') || '/');
 	const canonical = $derived(site.url + (path === '/' ? '' : path));
@@ -25,7 +24,7 @@
 
 	// The latest commit, from the daily GitHub sync. How long ago is worked out in the visitor's
 	// browser: the prerendered page shows the date, so it's never stale.
-	const latest = commits[0];
+	const latest = $derived(data.latest);
 	let now = $state<number | null>(null);
 	$effect(() => {
 		now = Date.now();
@@ -42,6 +41,7 @@
 		const days = Math.round(hours / 24);
 		return Math.abs(days) < 30 ? rel.format(days, 'day') : rel.format(Math.round(days / 30), 'month');
 	});
+	const fresh = $derived(!!latest && now !== null && now - new Date(latest.date).getTime() < 864e5);
 
 	const person = JSON.stringify({
 		'@context': 'https://schema.org',
@@ -78,7 +78,7 @@
 
 	// The browser's own chrome follows the theme the visitor picked, not only their system setting.
 	$effect(() => {
-		const color = theme.dark ? '#10120f' : '#faf9f6';
+		const color = theme.dark ? '#10120f' : '#f5f6f2';
 		for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) meta.content = color;
 	});
 
@@ -134,14 +134,14 @@
 
 <div class="mx-auto flex min-h-dvh max-w-[736px] flex-col px-4">
 	<!-- centered on the hero's axis: the wordmark, a hairline, then the links -->
-	<header class="reveal flex items-center justify-center gap-4 pt-4 text-[14px] leading-[18px] tracking-normal" style:--rise="0px" style:--duration="400ms">
-		<a href={home} class="vt flex min-h-11 items-center text-[15px] font-medium tracking-[-0.01em] text-strong" style:view-transition-name="wordmark" aria-current={path === home ? 'page' : undefined}>miel</a>
-		<span class="h-3 w-px bg-(--color-panel-edge)" aria-hidden="true"></span>
+	<header class="reveal flex items-center justify-center gap-4 pt-4" style:--rise="0px" style:--duration="400ms">
+		<a href={home} class="vt flex min-h-11 items-center text-strong" style:view-transition-name="wordmark" aria-current={path === home ? 'page' : undefined}>miel</a>
+		<span class="h-4 w-px bg-(--color-panel-edge)" aria-hidden="true"></span>
 		<nav class="flex items-center gap-4">
 			<a href={t.other.href} hreflang={t.other.lang} lang={t.other.lang} aria-label={t.other.aria} data-sveltekit-noscroll class="press flex min-h-11 items-center hover:text-strong">{t.other.label}</a>
 			<a href="{home}#contact" class="press flex min-h-11 items-center hover:text-strong">{t.contact}</a>
 			<button type="button" class="press flex size-11 cursor-pointer items-center justify-center -mx-4 hover:text-strong" aria-label={t.theme.aria(theme.dark)} onclick={(event) => theme.toggle({ x: event.clientX, y: event.clientY })}
-				><span class="moon size-3 rounded-full border-[1.5px] border-current" aria-hidden="true"></span></button
+				><span class="moon size-[15px] rounded-full border-[1.5px] border-current" aria-hidden="true"></span></button
 			>
 		</nav>
 	</header>
@@ -160,16 +160,39 @@
 				aria-hidden="true"
 			></canvas>
 		</div>
-		<div class="flex items-baseline justify-between gap-6 pt-7 pb-8 text-[13px] leading-4 tracking-normal">
-			<p>{site.name}, {new Date().getFullYear()}</p>
+		<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 pt-7 pb-8">
+			<p><span class="text-strong">{site.name}</span>, {new Date().getFullYear()}</p>
 			{#if latest}
-				<Preview href={latest.url} card={{ title: latest.repo, text: latest.message, side: 'bottom' }} class="hover:text-strong">{t.lastCommit(ago)}</Preview>
+				<Preview href={latest.url} card={{ title: latest.repo, text: latest.message, side: 'bottom' }} class="inline-flex items-baseline gap-[10px] hover:text-strong">
+					<span>{t.commitTo} <span class="text-strong">{latest.repo}</span> {ago}</span>
+					<!-- a status light: it beats while the last commit is under a day old -->
+					<span class={['size-[7px] shrink-0 -translate-y-px self-center rounded-full bg-leaf', fresh && 'live']} aria-hidden="true"></span>
+				</Preview>
 			{/if}
 		</div>
 	</footer>
 </div>
 
 <style>
+	/* the footer's status light: a ring of its own green spreading out and fading, every few seconds */
+	.live {
+		animation: beat 2.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+	}
+	@keyframes beat {
+		from {
+			box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-leaf) 60%, transparent);
+		}
+		70%,
+		to {
+			box-shadow: 0 0 0 7px transparent;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.live {
+			animation: none;
+		}
+	}
+
 	/* a disc half filled with the text color: the theme toggle */
 	.moon {
 		background: linear-gradient(90deg, currentColor 50%, transparent 50%);

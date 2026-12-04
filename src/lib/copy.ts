@@ -43,16 +43,20 @@ export const copy = {
 		work: {
 			label: 'Work',
 			rows: [
-				{ name: site.work.name, note: 'Design engineer', meta: '2023 – now', href: site.work.url, card: { text: 'AI voice agents that answer and place customer calls. I build the customer dashboard.' } },
-				{ name: 'Freelance', note: 'Web apps', meta: '2023 – now' },
+				{ name: site.work.name, note: 'Design engineer', meta: '2023 – now', href: site.work.url, card: { text: 'Real-time voice AI platform for building, running and monitoring phone agents.' } },
+				{ name: 'Freelance', note: 'Full-stack and design', meta: '2023 – now' },
 				{ name: 'Epitech', note: 'Master’s in computer science', meta: 'student', href: 'https://www.epitech.eu/', card: { text: 'Computer science school in France.' } }
-			] as Row[],
-			stack: 'Svelte, TypeScript, React, Rust and Go. Tailwind and Motion. Supabase and PocketBase. Designed in Paper.'
+			] as Row[]
+		},
+		stack: {
+			label: 'What I work with',
+			more: 'etc.',
+			tools: ['Svelte', 'TypeScript', 'React', 'Rust', 'Go', 'Hono', 'Motion', 'GSAP', 'Paper']
 		},
 		hello: 'Say hello',
 		links: { cal: 'A 15 minute call, booked on Cal.com.' },
 		cards: { soon: 'In progress', soonShort: 'soon', stars: (n: number) => `${n} ${n === 1 ? 'star' : 'stars'}`, copy: 'Copy', copied: 'Copied' },
-		lastCommit: (when: string) => `last commit ${when}`,
+		commitTo: 'Committed to',
 		missing: { title: 'Not found', text: "This page isn't here. The address has a typo, or a cat knocked it off the table.", home: 'Go home' },
 		broken: { title: 'Error', text: 'Something broke on the way here.', home: 'Go home' }
 	},
@@ -79,16 +83,20 @@ export const copy = {
 		work: {
 			label: 'Expérience',
 			rows: [
-				{ name: site.work.name, note: 'Design engineer', meta: '2023 – auj.', href: site.work.url, card: { text: 'Des agents vocaux IA qui décrochent et passent les appels des clients. J’y construis le tableau de bord client.' } },
-				{ name: 'Freelance', note: 'Applications web', meta: '2023 – auj.' },
+				{ name: site.work.name, note: 'Design engineer', meta: '2023 – auj.', href: site.work.url, card: { text: 'Plateforme d’IA vocale en temps réel pour créer, faire tourner et suivre des agents téléphoniques.' } },
+				{ name: 'Freelance', note: 'Full-stack et design', meta: '2023 – auj.' },
 				{ name: 'Epitech', note: 'Master en informatique', meta: 'étudiant', href: 'https://www.epitech.eu/', card: { text: 'École d’informatique en France.' } }
-			] as Row[],
-			stack: 'Svelte, TypeScript, React, Rust et Go. Tailwind et Motion. Supabase et PocketBase. Conçu dans Paper.'
+			] as Row[]
+		},
+		stack: {
+			label: 'Avec quoi je travaille',
+			more: 'etc.',
+			tools: ['Svelte', 'TypeScript', 'React', 'Rust', 'Go', 'Hono', 'Motion', 'GSAP', 'Paper']
 		},
 		hello: 'Écrivez-moi',
 		links: { cal: 'Un appel de 15 minutes, réservé sur Cal.com.' },
 		cards: { soon: 'En cours', soonShort: 'bientôt', stars: (n: number) => `${n} ${n === 1 ? 'étoile' : 'étoiles'}`, copy: 'Copier', copied: 'Copié' },
-		lastCommit: (when: string) => `dernier commit ${when}`,
+		commitTo: 'Commit sur',
 		missing: { title: 'Introuvable', text: 'Cette page n’existe pas. L’adresse a une faute, ou un chat l’a fait tomber de la table.', home: 'Retour à l’accueil' },
 		broken: { title: 'Erreur', text: 'Quelque chose a cassé en chemin.', home: 'Retour à l’accueil' }
 	}

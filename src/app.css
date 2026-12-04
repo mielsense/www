@@ -1,10 +1,10 @@
 @import 'tailwindcss';
 
-/* Allo, OFL, pinned to its fully rounded cut with only the weight axis left (src: AlloVariable, opsz 14, ROND 100) */
+/* Allo, OFL, pinned to its fully rounded cut with only the weight axis left (src: AlloVariable, opsz 14, ROND 100, wght 400 to 500: the only weights the page uses) */
 @font-face {
 	font-family: 'Allo';
 	font-style: normal;
-	font-weight: 100 900;
+	font-weight: 400 500;
 	font-display: swap;
 	src: url('/fonts/allo.woff2') format('woff2');
 }
@@ -22,7 +22,7 @@
 	--font-sans: 'Suisse Intl', 'Suisse Intl Trial', 'Allo', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 	--font-mono: 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
 
-	--color-page: #faf9f6;
+	--color-page: #f5f6f2;
 	--color-strong: #10120f;
 	--color-default: #4c5249;
 	--color-subtle: #676f63;
@@ -36,9 +36,11 @@
 	--color-lavender: #8064d6;
 	--color-periwinkle: #5c62e2;
 	--color-pink: #c2417f;
+	/* the garden's leaf green: the footer's live dot */
+	--color-leaf: #38682a;
 	/* the frame the meadow sits in: a well, and the screen inside it */
-	--color-well: #f1f2ec;
-	--color-screen: #f6f6f2;
+	--color-well: #eceee8;
+	--color-screen: #fafbf8;
 
 	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -62,6 +64,7 @@
 	--color-lavender: #c0a8f6;
 	--color-periwinkle: #969cff;
 	--color-pink: #ffaac8;
+	--color-leaf: #8cbc60;
 	--color-well: #121411;
 	--color-screen: #141713;
 }
@@ -222,19 +225,16 @@
 	animation-timing-function: var(--ease-out);
 }
 
-/* the theme switch dithers the whole page as one picture, so nothing is captured apart */
+/* The theme switch (src/lib/ascii.ts): the whole page as one picture, the new one cut to a growing
+   circle, and the canvas of characters live on top. Nothing fades on its own. */
 html.theming .vt {
 	view-transition-name: none !important;
 }
 
-/* The theme switch dithers in from the toggle; the mask frames come from src/lib/dither.ts. */
 html.theming::view-transition-old(root),
-html.theming::view-transition-new(root) {
+html.theming::view-transition-new(root),
+html.theming::view-transition-group(ascii),
+html.theming::view-transition-new(ascii) {
 	animation: none;
 	mix-blend-mode: normal;
-}
-
-html.theming::view-transition-new(root) {
-	mask-size: 100% 100%;
-	mask-repeat: no-repeat;
 }

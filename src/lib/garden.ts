@@ -9,7 +9,7 @@
  */
 
 export const COLS = 184;
-export const ROWS = 32;
+const ROWS = 32;
 /** A character cell is this much narrower than it is tall. */
 const ASPECT = 0.6;
 
@@ -182,7 +182,7 @@ function sketch(cols: number, rows: number, seed: number, stemColor: number = HU
 }
 
 /** The garland at the foot of the page. */
-export function grow(seed = DEFAULT_SEED): Garden {
+function grow(seed = DEFAULT_SEED): Garden {
 	const { g, r, between, pick, leaf, flower, bud, stem } = sketch(COLS, ROWS, seed);
 
 	// A bouquet: leaves fanning out from a center, one to three big flower heads over them, a
@@ -235,7 +235,7 @@ const MEADOW_BLOOMS = [HUES.amber, HUES.orange, HUES.coral, HUES.rose, HUES.pink
  * curving stems in clumps of different sizes, a dimmer layer behind them, a vine trailing in
  * from the top left. The whole grid shows, sky included.
  */
-export function growMeadow(seed = 11): Garden {
+function growMeadow(seed = 11): Garden {
 	const cols = 130, rows = 31;
 	const { g, r, between, pick, put, layer, leaf, flower, bud, stem } = sketch(cols, rows, seed, HUES.leaf + 1);
 
@@ -299,7 +299,7 @@ export function growMeadow(seed = 11): Garden {
 }
 
 /** The garden is the same on every visit, so it's grown once; the layout reads its height. */
-export const garden = grow();
+const garden = grow();
 /** How many rows the canvas shows, and the smallest a cell may get on a phone. */
 export const GARDEN_ROWS = garden.bottom - garden.top + 1;
 export const MIN_CELL = 3.75;
