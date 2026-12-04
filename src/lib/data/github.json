@@ -1,5 +1,5 @@
 {
-	"syncedAt": "2026-12-03T22:17:26.883Z",
+	"syncedAt": "2026-12-04T02:14:33.063Z",
 	"repos": [
 		{
 			"name": "www",
@@ -9,7 +9,7 @@
 			"language": "TypeScript",
 			"stars": 1,
 			"year": 2026,
-			"pushedAt": "2026-12-03T22:17:15Z"
+			"pushedAt": "2026-12-04T02:14:22Z"
 		},
 		{
 			"name": "mielwm",
@@ -273,6 +273,13 @@
 		}
 	],
 	"commits": [
+		{
+			"repo": "www",
+			"message": "feat: ascii theme switch, sage light ground, stack line, new footer, lighter page",
+			"sha": "9e91a29",
+			"url": "https://github.com/mielsense/www/commit/9e91a29775663b79e8f3737615a87ad887c531c7",
+			"date": "2026-12-04T02:14:20Z"
+		},
 		{
 			"repo": "www",
 			"message": "feat: onpar in the hero sentence, wider column, one type size in lists, drop the contribution graph",
@@ -545,13 +552,6 @@
 			"sha": "e56bfe3",
 			"url": "https://github.com/mielsense/evilcharts-sv/commit/e56bfe3f1032357385e42b5654b80816de7f2932",
 			"date": "2026-08-30T18:58:23Z"
-		},
-		{
-			"repo": "evilcharts-sv",
-			"message": "docs(repo): add agent guide and review workflow",
-			"sha": "af287c7",
-			"url": "https://github.com/mielsense/evilcharts-sv/commit/af287c7a9847af4b409c6105b628b3c7f362b5f9",
-			"date": "2026-08-30T17:46:48Z"
 		}
 	]
 }
