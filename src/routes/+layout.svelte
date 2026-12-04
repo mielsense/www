@@ -6,7 +6,6 @@
 	import { injectAnalytics } from '@vercel/analytics/sveltekit';
 	import favicon from '@/assets/favicon.png';
 	import { COLS, GARDEN_ROWS, MIN_CELL, mountGarden } from '@/garden';
-	import Preview from '@/components/site/Preview.svelte';
 	import PreviewCard from '@/components/site/PreviewCard.svelte';
 	import { copy, langOf } from '@/copy';
 	import { site } from '@/data/site';
@@ -14,34 +13,13 @@
 
 	injectAnalytics({ mode: dev ? 'development' : 'production' });
 
-	let { children, data } = $props();
+	let { children } = $props();
 
 	const path = $derived(page.url.pathname.replace(/\/$/, '') || '/');
 	const canonical = $derived(site.url + (path === '/' ? '' : path));
 	const lang = $derived(langOf(path));
 	const t = $derived(copy[lang]);
 	const home = $derived(lang === 'fr' ? '/fr' : '/');
-
-	// The latest commit, from the daily GitHub sync. How long ago is worked out in the visitor's
-	// browser: the prerendered page shows the date, so it's never stale.
-	const latest = $derived(data.latest);
-	let now = $state<number | null>(null);
-	$effect(() => {
-		now = Date.now();
-	});
-	const ago = $derived.by(() => {
-		if (!latest) return '';
-		const date = new Date(latest.date);
-		if (now === null) return new Intl.DateTimeFormat(lang, { month: 'short', day: 'numeric' }).format(date);
-		const rel = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
-		const minutes = Math.round((date.getTime() - now) / 60000);
-		if (Math.abs(minutes) < 60) return rel.format(minutes, 'minute');
-		const hours = Math.round(minutes / 60);
-		if (Math.abs(hours) < 24) return rel.format(hours, 'hour');
-		const days = Math.round(hours / 24);
-		return Math.abs(days) < 30 ? rel.format(days, 'day') : rel.format(Math.round(days / 30), 'month');
-	});
-	const fresh = $derived(!!latest && now !== null && now - new Date(latest.date).getTime() < 864e5);
 
 	const person = JSON.stringify({
 		'@context': 'https://schema.org',
@@ -162,13 +140,11 @@
 		</div>
 		<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 pt-7 pb-8">
 			<p><span class="text-strong">{site.name}</span>, {new Date().getFullYear()}</p>
-			{#if latest}
-				<Preview href={latest.url} card={{ title: latest.repo, text: latest.message, side: 'bottom' }} class="inline-flex items-baseline gap-[10px] hover:text-strong">
-					<span>{t.commitTo} <span class="text-strong">{latest.repo}</span> {ago}</span>
-					<!-- a status light: it beats while the last commit is under a day old -->
-					<span class={['size-[7px] shrink-0 -translate-y-px self-center rounded-full bg-leaf', fresh && 'live']} aria-hidden="true"></span>
-				</Preview>
-			{/if}
+			<!-- a status light that keeps beating: open to new work -->
+			<a href="{home}#contact" class="inline-flex items-baseline gap-[10px] hover:text-strong">
+				{t.available}
+				<span class="live size-[7px] shrink-0 -translate-y-px self-center rounded-full bg-leaf" aria-hidden="true"></span>
+			</a>
 		</div>
 	</footer>
 </div>

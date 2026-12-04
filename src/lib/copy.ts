@@ -56,7 +56,8 @@ export const copy = {
 		hello: 'Say hello',
 		links: { cal: 'A 15 minute call, booked on Cal.com.' },
 		cards: { soon: 'In progress', soonShort: 'soon', stars: (n: number) => `${n} ${n === 1 ? 'star' : 'stars'}`, copy: 'Copy', copied: 'Copied' },
-		commitTo: 'Committed to',
+		available: 'Available for work',
+		meadow: { hint: 'Click to plant a flower. Catch a bee for honey.', honey: (n: number) => `${n} ${n === 1 ? 'jar' : 'jars'} of honey` },
 		missing: { title: 'Not found', text: "This page isn't here. The address has a typo, or a cat knocked it off the table.", home: 'Go home' },
 		broken: { title: 'Error', text: 'Something broke on the way here.', home: 'Go home' }
 	},
@@ -96,7 +97,8 @@ export const copy = {
 		hello: 'Écrivez-moi',
 		links: { cal: 'Un appel de 15 minutes, réservé sur Cal.com.' },
 		cards: { soon: 'En cours', soonShort: 'bientôt', stars: (n: number) => `${n} ${n === 1 ? 'étoile' : 'étoiles'}`, copy: 'Copier', copied: 'Copié' },
-		commitTo: 'Commit sur',
+		available: 'Disponible pour des projets',
+		meadow: { hint: 'Cliquez pour planter une fleur. Attrapez une abeille pour du miel.', honey: (n: number) => `${n} ${n === 1 ? 'pot' : 'pots'} de miel` },
 		missing: { title: 'Introuvable', text: 'Cette page n’existe pas. L’adresse a une faute, ou un chat l’a fait tomber de la table.', home: 'Retour à l’accueil' },
 		broken: { title: 'Erreur', text: 'Quelque chose a cassé en chemin.', home: 'Retour à l’accueil' }
 	}

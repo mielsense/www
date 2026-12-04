@@ -2,6 +2,7 @@
 	import Preview from '@/components/site/Preview.svelte';
 	import { copy, type Lang, type Row } from '@/copy';
 	import { site } from '@/data/site';
+	import { bees, readHoney } from '@/bees';
 	import { meadow, mountGarden, MIN_CELL } from '@/garden';
 
 	// stars are real numbers from the daily GitHub sync (see +layout.server.ts), never typed by hand
@@ -24,7 +25,12 @@
 	// blocks enter one after another on the first load, gaps closing up down the page
 	const delays = [60, 120, 170, 210, 250, 280];
 	const onpar = 'https://onpar.design';
-	const mountMeadow = (canvas: HTMLCanvasElement) => mountGarden(canvas, meadow);
+	// the meadow is a little game: catch the bees for honey, click anywhere else to plant a flower
+	let honey = $state(0);
+	$effect(() => {
+		honey = readHoney();
+	});
+	const mountMeadow = (canvas: HTMLCanvasElement) => mountGarden(canvas, meadow, bees((total) => (honey = total)));
 	const meadowRows = meadow.bottom - meadow.top + 1;
 	// the tool logos live in one cached sprite (static/logos.svg); all are 16px squares but Motion's wordmark-wide mark
 	const logoWidth: Record<string, number> = { Motion: 31 };
@@ -101,10 +107,13 @@
 		style:--delay="{delays[0] + 80}ms"
 		style:--blur="0px"
 	>
-		<div class="overflow-hidden rounded-[16px] border border-hairline bg-screen">
+		<div class="relative overflow-hidden rounded-[16px] border border-hairline bg-screen">
+			<p class="pointer-events-none absolute top-3 right-4 max-w-[60%] text-right font-mono text-[12px] leading-4 tracking-normal text-subtle sm:text-[13px]" aria-hidden="true">
+				{#if honey}<span class="text-amber">{t.meadow.honey(honey)}</span>{:else}{t.meadow.hint}{/if}
+			</p>
 			<canvas
 				{@attach mountMeadow}
-				class="block w-full font-mono"
+				class="block w-full cursor-pointer font-mono"
 				style:aspect-ratio="{meadow.cols * 0.6} / {meadowRows}"
 				style:min-height="{(meadowRows * MIN_CELL) / 0.6}px"
 				aria-hidden="true"

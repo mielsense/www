@@ -18,7 +18,7 @@ type RGB = readonly [number, number, number];
 /* ---------- palette ---------- */
 
 // Each hue comes in three shades: deep, base, light. Slots index into the flat list below.
-const HUES = {
+export const HUES = {
 	leaf: 0, // greens get five shades, see GREENS
 	twig: 5,
 	amber: 8,
@@ -89,14 +89,14 @@ const at = (ramp: string, t: number) => ramp[Math.max(0, Math.min(ramp.length - 
 const DEFAULT_SEED = 23;
 
 /** An empty grid of `cols` by `rows`, and the tools that grow things on it. */
-function sketch(cols: number, rows: number, seed: number, stemColor: number = HUES.twig + 1) {
+function sketch(cols: number, rows: number, seed: number, stemColor: number = HUES.twig + 1, firstGroup = 0) {
 	const r = rng(seed);
 	const between = (a: number, b: number) => a + r() * (b - a);
 	const pick = <T>(list: readonly T[]) => list[Math.floor(r() * list.length)];
 	const n = cols * rows;
 	const g: Garden = {
 		cols, ch: Array(n).fill(' '), color: new Uint8Array(n), tile: new Float32Array(n),
-		group: new Int16Array(n).fill(-1), reach: new Float32Array(n), groups: 0, top: 0, bottom: rows - 1
+		group: new Int16Array(n).fill(-1), reach: new Float32Array(n), groups: firstGroup, top: 0, bottom: rows - 1
 	};
 
 	// `layer.back` draws a layer behind: each color's deepest shade, on a fainter tile
@@ -230,6 +230,34 @@ function grow(seed = DEFAULT_SEED): Garden {
 
 const MEADOW_BLOOMS = [HUES.amber, HUES.orange, HUES.coral, HUES.rose, HUES.pink, HUES.periwinkle, HUES.lavender, HUES.amber, HUES.coral, HUES.pink];
 
+/** One meadow plant: a curving stem up from the bottom edge, leaves up it, a flower or bud on top. */
+function meadowPlant({ r, between, pick, put, leaf, flower, bud, stem }: ReturnType<typeof sketch>, rows: number, x: number, height: number, curl: number, front: boolean) {
+	let y = rows + 0.5, a = -Math.PI / 2 + between(-0.15, 0.15);
+	const steps = Math.floor(height * 2), pts: { x: number; y: number; a: number }[] = [];
+	for (let k = 0; k < steps; k++) {
+		a += curl * 0.035 + (r() - 0.5) * 0.18;
+		x += (Math.cos(a) * 0.5) / ASPECT;
+		y += Math.sin(a) * 0.5;
+		pts.push({ x, y, a });
+		if (k % 2 === 0) put(x, y, stroke(a), HUES.leaf + 1, 0.08);
+	}
+	// leaves alternate up the stem, smaller toward the top
+	for (let k = 3, side = r() < 0.5 ? 1 : -1; k < pts.length - 3; k += Math.floor(between(3, 6)), side = -side) {
+		const p = pts[k], t = k / pts.length;
+		leaf(p.x, p.y, p.a + side * between(0.9, 1.4), between(2.2, 3.8) * (1.1 - t * 0.5), between(0.8, 1.25), front ? 1 + Math.floor(r() * 3) : 1);
+	}
+	// sometimes a side shoot with its own flower
+	if (pts.length > 14 && r() < 0.55) {
+		const p = pts[Math.floor(pts.length * between(0.4, 0.65))], side = r() < 0.5 ? 1 : -1;
+		const end = stem(p.x, p.y, p.a + side * 0.8, Math.floor(between(5, 10)), 0.3);
+		if (r() < 0.5) flower(end.x, end.y - 0.5, between(1.2, 1.8), pick(MEADOW_BLOOMS));
+		else bud(end.x, end.y, pick(MEADOW_BLOOMS));
+	}
+	const tip = pts[pts.length - 1];
+	if (r() < 0.8) flower(tip.x, tip.y - 0.6, front ? between(1.8, 3.1) : between(1.3, 2.2), pick(MEADOW_BLOOMS));
+	else bud(tip.x, tip.y, pick(MEADOW_BLOOMS));
+}
+
 /**
  * The framed garden under the hero: grown, not placed. Plants rise from the bottom edge on
  * curving stems in clumps of different sizes, a dimmer layer behind them, a vine trailing in
@@ -237,34 +265,9 @@ const MEADOW_BLOOMS = [HUES.amber, HUES.orange, HUES.coral, HUES.rose, HUES.pink
  */
 function growMeadow(seed = 11): Garden {
 	const cols = 130, rows = 31;
-	const { g, r, between, pick, put, layer, leaf, flower, bud, stem } = sketch(cols, rows, seed, HUES.leaf + 1);
-
-	const plant = (x: number, height: number, curl: number, front: boolean) => {
-		let y = rows + 0.5, a = -Math.PI / 2 + between(-0.15, 0.15);
-		const steps = Math.floor(height * 2), pts: { x: number; y: number; a: number }[] = [];
-		for (let k = 0; k < steps; k++) {
-			a += curl * 0.035 + (r() - 0.5) * 0.18;
-			x += (Math.cos(a) * 0.5) / ASPECT;
-			y += Math.sin(a) * 0.5;
-			pts.push({ x, y, a });
-			if (k % 2 === 0) put(x, y, stroke(a), HUES.leaf + 1, 0.08);
-		}
-		// leaves alternate up the stem, smaller toward the top
-		for (let k = 3, side = r() < 0.5 ? 1 : -1; k < pts.length - 3; k += Math.floor(between(3, 6)), side = -side) {
-			const p = pts[k], t = k / pts.length;
-			leaf(p.x, p.y, p.a + side * between(0.9, 1.4), between(2.2, 3.8) * (1.1 - t * 0.5), between(0.8, 1.25), front ? 1 + Math.floor(r() * 3) : 1);
-		}
-		// sometimes a side shoot with its own flower
-		if (pts.length > 14 && r() < 0.55) {
-			const p = pts[Math.floor(pts.length * between(0.4, 0.65))], side = r() < 0.5 ? 1 : -1;
-			const end = stem(p.x, p.y, p.a + side * 0.8, Math.floor(between(5, 10)), 0.3);
-			if (r() < 0.5) flower(end.x, end.y - 0.5, between(1.2, 1.8), pick(MEADOW_BLOOMS));
-			else bud(end.x, end.y, pick(MEADOW_BLOOMS));
-		}
-		const tip = pts[pts.length - 1];
-		if (r() < 0.8) flower(tip.x, tip.y - 0.6, front ? between(1.8, 3.1) : between(1.3, 2.2), pick(MEADOW_BLOOMS));
-		else bud(tip.x, tip.y, pick(MEADOW_BLOOMS));
-	};
+	const tools = sketch(cols, rows, seed, HUES.leaf + 1);
+	const { g, r, between, pick, put, layer, leaf } = tools;
+	const plant = (x: number, height: number, curl: number, front: boolean) => meadowPlant(tools, rows, x, height, curl, front);
 
 	layer.back = true;
 	for (let k = 0; k < 16; k++) plant(between(-4, cols + 4), between(9, 22), between(-1.2, 1.2), false);
@@ -298,6 +301,21 @@ function growMeadow(seed = 11): Garden {
 	return g;
 }
 
+/**
+ * A new plant for `base`, rooted at column `x` and reaching up to about row `tip`: drawn on a
+ * blank grid of the same size, with `order` listing its cells from the ground up, so it can be
+ * copied in a few at a time and look like it grows.
+ */
+export function sprout(base: Garden, x: number, tip: number, seed: number) {
+	const rows = base.ch.length / base.cols;
+	const tools = sketch(base.cols, rows, seed, HUES.leaf + 1, base.groups);
+	meadowPlant(tools, rows, x, Math.max(5, rows + 0.5 - tip), tools.between(-0.5, 0.5), true);
+	const { g } = tools;
+	const row = (i: number) => (i / g.cols) | 0;
+	const order = g.ch.flatMap((c, i) => (c === ' ' ? [] : [i])).sort((a, b) => row(b) - row(a));
+	return { from: g, order };
+}
+
 /** The garden is the same on every visit, so it's grown once; the layout reads its height. */
 const garden = grow();
 /** How many rows the canvas shows, and the smallest a cell may get on a phone. */
@@ -307,7 +325,31 @@ export const meadow = growMeadow();
 
 /* ---------- drawing ---------- */
 
-export function mountGarden(canvas: HTMLCanvasElement, source: Garden = garden) {
+/** What a game drawn over a garden sees: the grid's metrics in px, its colors, and the pointer in cells. */
+export type View = {
+	ctx: CanvasRenderingContext2D;
+	cw: number;
+	ch: number;
+	x0: number;
+	cols: number;
+	rows: number;
+	colors: string[];
+	pointer: { col: number; row: number } | null;
+};
+
+/** Something played over a garden: stepped and drawn with it, offered each click first. */
+export type Game = {
+	step(dt: number, view: View): void;
+	draw(view: View): void;
+	/** True when the click was the game's; otherwise it plants a flower where it landed. */
+	click(col: number, row: number, view: View): boolean;
+};
+
+/** How long a planted flower takes to grow, in seconds, and how many may be planted per visit. */
+const GROW = 1.4;
+const MAX_PLANTS = 24;
+
+export function mountGarden(canvas: HTMLCanvasElement, source: Garden = garden, game?: Game) {
 	const ctx = canvas.getContext('2d')!;
 	let g = source;
 	let bend = new Float32Array(0), speed = new Float32Array(0), phase = new Float32Array(0), anchor = new Float32Array(0);
@@ -315,21 +357,35 @@ export function mountGarden(canvas: HTMLCanvasElement, source: Garden = garden) 
 	// it can; and each tile's color as a string, built once per theme instead of every frame
 	let cells = new Int32Array(0);
 	let tileStyles: string[] = [];
-	function plant(next: Garden) {
-		g = next;
-		bend = new Float32Array(g.groups);
-		speed = new Float32Array(g.groups);
+	// (re)index what grew; leaves already swaying keep their motion when new ones join
+	function index() {
+		const grow = (old: Float32Array) => {
+			const next = new Float32Array(g.groups);
+			next.set(old.subarray(0, Math.min(old.length, g.groups)));
+			return next;
+		};
+		bend = grow(bend);
+		speed = grow(speed);
 		phase = Float32Array.from({ length: g.groups }, (_, i) => i * 2.39);
 		anchor = new Float32Array(g.groups);
 		for (let i = 0; i < g.ch.length; i++) if (g.group[i] >= 0) anchor[g.group[i]] = i % g.cols;
 		cells = Int32Array.from(g.ch.flatMap((c, i) => (c === ' ' ? [] : [i]))).sort((a, b) => g.color[a] - g.color[b]);
 	}
-	plant(source);
+	// planting changes the grid, so a shared garden is copied before the first one
+	const own = (from: Garden): Garden => ({ ...from, ch: [...from.ch], color: from.color.slice(), tile: from.tile.slice(), group: from.group.slice(), reach: from.reach.slice() });
+	index();
 	const still = matchMedia('(prefers-reduced-motion: reduce)');
 
 	let W = 0, H = 0, cw = 0, ch = 0, x0 = 0, tileAlpha = 1, raf = 0, last = 0, time = 0, visible = false;
 	let colors: string[] = [], tiles: RGB[] = [];
-	const pointer = { x: -1e9, vx: 0 };
+	const pointer = { x: -1e9, y: 0, vx: 0 };
+	/** Flowers on their way up: a drawing to copy in, cell by cell from the ground, and how far it got. */
+	const growing: { from: Garden; order: number[]; done: number; age: number }[] = [];
+	let planted = 0;
+	const view = (): View => ({
+		ctx, cw, ch, x0, cols: g.cols, rows: g.bottom - g.top + 1, colors,
+		pointer: pointer.x > -1e8 ? { col: (pointer.x - x0) / cw, row: pointer.y / ch } : null
+	});
 
 	function resize() {
 		const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -351,10 +407,34 @@ export function mountGarden(canvas: HTMLCanvasElement, source: Garden = garden) 
 		tiles = palette(dark);
 		colors = tiles.map((c) => `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`);
 		tileAlpha = dark ? 1 : 0.75;
+		styleTiles();
+	}
+
+	function styleTiles() {
 		tileStyles = Array.from(cells, (i) => {
 			const c = tiles[g.color[i]];
 			return `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${(g.tile[i] * tileAlpha).toFixed(2)})`;
 		});
+	}
+
+	/** Copies the next cells of each growing flower into the garden; all of them when `now`. */
+	function tend(dt: number, now = false) {
+		if (growing.length === 0) return;
+		for (const p of growing) {
+			p.age += dt;
+			const to = now ? p.order.length : Math.min(p.order.length, Math.ceil((p.age / GROW) * p.order.length));
+			for (; p.done < to; p.done++) {
+				const i = p.order[p.done];
+				g.ch[i] = p.from.ch[i];
+				g.color[i] = p.from.color[i];
+				g.tile[i] = p.from.tile[i];
+				g.group[i] = p.from.group[i];
+				g.reach[i] = p.from.reach[i];
+			}
+		}
+		for (let k = growing.length - 1; k >= 0; k--) if (growing[k].done === growing[k].order.length) growing.splice(k, 1);
+		index();
+		styleTiles();
 	}
 
 	function draw() {
@@ -378,6 +458,7 @@ export function mountGarden(canvas: HTMLCanvasElement, source: Garden = garden) 
 			if (color[i] !== fill) ctx.fillStyle = colors[(fill = color[i])];
 			ctx.fillText(glyphs[i], at(i) + cw / 2, (((i / g.cols) | 0) - g.top + 0.54) * ch);
 		}
+		game?.draw(view());
 	}
 
 	// Each leaf and flower is a spring that leans toward the wind and gets pushed by the pointer
@@ -400,6 +481,8 @@ export function mountGarden(canvas: HTMLCanvasElement, source: Garden = garden) 
 			speed[p] = Math.max(-30, Math.min(30, speed[p]));
 			bend[p] = Math.max(-2.5, Math.min(2.5, bend[p] + speed[p] * dt));
 		}
+		tend(dt);
+		game?.step(dt, view());
 	}
 
 	function frame(now: number) {
@@ -423,9 +506,27 @@ export function mountGarden(canvas: HTMLCanvasElement, source: Garden = garden) 
 	}
 
 	const onMove = (e: PointerEvent) => {
-		const x = e.clientX - canvas.getBoundingClientRect().left;
+		const box = canvas.getBoundingClientRect();
+		const x = e.clientX - box.left;
 		if (pointer.x > -1e8) pointer.vx += x - pointer.x;
 		pointer.x = x;
+		pointer.y = e.clientY - box.top;
+	};
+	// a click is the game's first (a bee, say); anywhere else in a playable garden plants a flower
+	const onClick = (e: MouseEvent) => {
+		const box = canvas.getBoundingClientRect();
+		const col = (e.clientX - box.left - x0) / cw;
+		const row = (e.clientY - box.top) / ch;
+		if (!game || game.click(col, row, view())) return still.matches && draw();
+		if (planted >= MAX_PLANTS) return;
+		if (planted++ === 0) g = own(g);
+		growing.push({ ...sprout(g, col, row + g.top, (Math.random() * 2 ** 31) | 0), done: 0, age: 0 });
+		// claim the new groups now, so a second click before this one is up doesn't reuse them
+		g.groups = growing[growing.length - 1].from.groups;
+		if (still.matches) {
+			tend(0, true);
+			draw();
+		}
 	};
 	const onLeave = () => (pointer.x = -1e9);
 	const redraw = () => {
@@ -445,6 +546,7 @@ export function mountGarden(canvas: HTMLCanvasElement, source: Garden = garden) 
 	still.addEventListener('change', start);
 	canvas.addEventListener('pointermove', onMove);
 	canvas.addEventListener('pointerleave', onLeave);
+	if (game) canvas.addEventListener('click', onClick);
 	redraw();
 	// the first frame may have drawn with a fallback mono; draw again once the font is in
 	document.fonts?.ready.then(redraw);
@@ -457,5 +559,6 @@ export function mountGarden(canvas: HTMLCanvasElement, source: Garden = garden) 
 		still.removeEventListener('change', start);
 		canvas.removeEventListener('pointermove', onMove);
 		canvas.removeEventListener('pointerleave', onLeave);
+		canvas.removeEventListener('click', onClick);
 	};
 }
