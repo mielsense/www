@@ -1,16 +1,6 @@
 {
-	"syncedAt": "2026-12-04T15:44:06.749Z",
+	"syncedAt": "2026-12-05T15:17:50.375Z",
 	"repos": [
-		{
-			"name": "www",
-			"description": "Portfolio website",
-			"url": "https://github.com/mielsense/www",
-			"homepage": "https://miel.my",
-			"language": "TypeScript",
-			"stars": 1,
-			"year": 2026,
-			"pushedAt": "2026-12-04T15:43:54Z"
-		},
 		{
 			"name": "mielsense",
 			"description": "Mwa",
@@ -19,7 +9,17 @@
 			"language": null,
 			"stars": 0,
 			"year": 2026,
-			"pushedAt": "2026-12-04T15:39:07Z"
+			"pushedAt": "2026-12-04T15:54:36Z"
+		},
+		{
+			"name": "www",
+			"description": "Portfolio website",
+			"url": "https://github.com/mielsense/www",
+			"homepage": "https://miel.design",
+			"language": "TypeScript",
+			"stars": 1,
+			"year": 2026,
+			"pushedAt": "2026-12-04T15:44:07Z"
 		},
 		{
 			"name": "mielui",
@@ -100,16 +100,6 @@
 			"stars": 0,
 			"year": 2026,
 			"pushedAt": "2026-06-02T19:02:46Z"
-		},
-		{
-			"name": "portfolio",
-			"description": "Just me & my things",
-			"url": "https://github.com/mielsense/portfolio",
-			"homepage": "https://miel.my",
-			"language": "Svelte",
-			"stars": 0,
-			"year": 2025,
-			"pushedAt": "2025-08-20T13:02:48Z"
 		},
 		{
 			"name": "poc-liferay-angular",
@@ -351,13 +341,6 @@
 			"date": "2026-12-03T22:17:12Z"
 		},
 		{
-			"repo": "www",
-			"message": "feat: centered header, framed meadow under the hero, per-section highlight colors",
-			"sha": "20ec5de",
-			"url": "https://github.com/mielsense/www/commit/20ec5def206669b38f5d2306be0122ac38ab9cdf",
-			"date": "2026-12-03T22:12:10Z"
-		},
-		{
 			"repo": "mielui",
 			"message": "feat(docs): redesign the home page (#30)",
 			"sha": "c86f40a",
@@ -552,6 +535,13 @@
 			"sha": "8491081",
 			"url": "https://github.com/mielsense/evilcharts-sv/commit/8491081747e5ec83e7ce810368a85ff8f2fe8986",
 			"date": "2026-08-30T19:50:04Z"
+		},
+		{
+			"repo": "evilcharts-sv",
+			"message": "fix: preserve provider navigation and ECharts intros",
+			"sha": "e56bfe3",
+			"url": "https://github.com/mielsense/evilcharts-sv/commit/e56bfe3f1032357385e42b5654b80816de7f2932",
+			"date": "2026-08-30T18:58:23Z"
 		}
 	]
 }
