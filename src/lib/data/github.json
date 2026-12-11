@@ -1,5 +1,5 @@
 {
-	"syncedAt": "2026-12-10T22:03:41.917Z",
+	"syncedAt": "2026-12-11T22:57:49.695Z",
 	"repos": [
 		{
 			"name": "www",
@@ -9,7 +9,7 @@
 			"language": "TypeScript",
 			"stars": 1,
 			"year": 2026,
-			"pushedAt": "2026-12-09T20:06:30Z"
+			"pushedAt": "2026-12-10T22:03:43Z"
 		},
 		{
 			"name": "mielsense",
@@ -320,13 +320,6 @@
 			"date": "2026-12-04T13:41:03Z"
 		},
 		{
-			"repo": "www",
-			"message": "feat: a bee-catching, flower-planting meadow, and \"available for work\" in the footer",
-			"sha": "d8bf9f6",
-			"url": "https://github.com/mielsense/www/commit/d8bf9f612c39cff13659e627c898663ceaee01fa",
-			"date": "2026-12-04T09:09:03Z"
-		},
-		{
 			"repo": "mielui",
 			"message": "feat(docs): redesign the home page (#30)",
 			"sha": "c86f40a",
@@ -542,6 +535,13 @@
 			"sha": "c7c41c2",
 			"url": "https://github.com/mielsense/evilcharts-sv/commit/c7c41c2b933a9937ffd0178689f9de73387a1756",
 			"date": "2026-08-30T17:46:33Z"
+		},
+		{
+			"repo": "evilcharts-sv",
+			"message": "fix(charts): harden ECharts data contracts",
+			"sha": "c43b590",
+			"url": "https://github.com/mielsense/evilcharts-sv/commit/c43b59000d927b23773b72834703bd9b59a4561c",
+			"date": "2026-08-30T17:46:09Z"
 		}
 	]
 }
