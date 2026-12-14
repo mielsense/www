@@ -225,16 +225,16 @@
 	animation-timing-function: var(--ease-out);
 }
 
-/* The theme switch (src/lib/ascii.ts): the whole page as one picture, the new one cut to a growing
-   circle, and the canvas of characters live on top. Nothing fades on its own. */
+/* The theme switch (src/lib/grain.ts): the whole page as one picture, the new one cut to a growing
+   circle, and the canvas of specks live on top. Nothing fades on its own. */
 html.theming .vt {
 	view-transition-name: none !important;
 }
 
 html.theming::view-transition-old(root),
 html.theming::view-transition-new(root),
-html.theming::view-transition-group(ascii),
-html.theming::view-transition-new(ascii) {
+html.theming::view-transition-group(grain),
+html.theming::view-transition-new(grain) {
 	animation: none;
 	mix-blend-mode: normal;
 }

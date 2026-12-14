@@ -1,9 +1,9 @@
 /**
- * The meadow's mini game: a few ASCII bees drift between the flowers, shy of the pointer. Click
+ * The meadow's mini game: a few painted bees drift between the flowers, shy of the pointer. Click
  * one to catch it and it turns into honey (miel). The count is kept in the visitor's browser.
  * Clicks that miss every bee fall through to the garden, which plants a flower there.
  */
-import { HUES, type Game, type View } from '@/garden';
+import { ASPECT, HUES, type Game, type View } from '@/garden';
 
 const KEY = 'honey';
 const MAX_BEES = 3;
@@ -91,38 +91,32 @@ export function bees(onHoney: (total: number) => void): Game {
 			for (let k = pops.length - 1; k >= 0; k--) if ((pops[k].age += dt) > 1.1) pops.splice(k, 1);
 		},
 
-		draw({ ctx, cw, ch, x0, colors }) {
-			const px = (x: number) => x0 + (x + 0.5) * cw;
-			const py = (y: number) => (y + 0.54) * ch;
-			const body = colors[HUES.amber + 1], light = colors[HUES.amber + 2];
-			ctx.save();
+		draw(v) {
 			for (const b of swarm) {
-				ctx.fillStyle = light;
+				// a dotted path behind it, fading
 				b.trail.forEach((p, k) => {
-					if (k === 0) return;
-					ctx.globalAlpha = 0.5 * (1 - k / b.trail.length);
-					ctx.fillText('.', px(p.x), py(p.y));
+					if (k > 0) v.mark(p.x, p.y, 0, 0.12, 0.16, HUES.amber, 0.7, 0.55 * (1 - k / b.trail.length));
 				});
-				ctx.globalAlpha = 1;
-				// wings beat between two glyphs over a striped body
-				ctx.fillText(Math.sin(t * 40 + b.tx) > 0 ? '^' : '-', px(b.x), py(b.y - 0.75));
-				ctx.fillStyle = body;
-				ctx.fillText('@', px(b.x), py(b.y));
-				ctx.fillText(b.vx < 0 ? '>' : '<', px(b.x + (b.vx < 0 ? 1 : -1)), py(b.y));
+				const face = b.vx < 0 ? -1 : 1, heading = face > 0 ? 0 : Math.PI;
+				const back = b.x - (face * 0.55) / ASPECT;
+				// two pale wings beating over the body
+				const beat = Math.sin(t * 40 + b.tx);
+				v.mark(b.x - face * 0.25, b.y - 0.15, -Math.PI / 2 - face * (0.45 + beat * 0.35), 0.8, 0.46, HUES.periwinkle, 0.95, 0.6);
+				v.mark(b.x - face * 0.05, b.y - 0.15, -Math.PI / 2 + face * (0.1 + beat * 0.3), 0.65, 0.38, HUES.periwinkle, 0.95, 0.5);
+				// a fat amber body with two dark stripes and a dark head
+				v.mark(back, b.y, heading, 1.1, 0.66, HUES.amber, 0.1);
+				for (const u of [0.42, 0.68]) v.mark(back + (face * u) / ASPECT, b.y - 0.3, Math.PI / 2, 0.6, 0.14, HUES.ink, 0);
+				v.mark(back + (face * 0.92) / ASPECT, b.y, heading, 0.3, 0.36, HUES.ink, 0.2);
 			}
-			// a caught bee: "+1" floating up in honey, and a little burst
+			// a caught bee: a burst of honey drops, and a few rising
 			for (const p of pops) {
-				const k = p.age / 1.1;
-				ctx.globalAlpha = 1 - k;
-				ctx.fillStyle = light;
-				ctx.fillText('+1', px(p.x), py(p.y - k * 3));
-				ctx.fillStyle = body;
-				for (let a = 0; a < 6; a++) {
-					const r = 1 + k * 3;
-					ctx.fillText('*', px(p.x + (Math.cos(a) * r) / 0.6), py(p.y + Math.sin(a) * r));
+				const k = p.age / 1.1, fade = 1 - k;
+				for (let a = 0; a < 7; a++) {
+					const r = 0.6 + k * 2.6, ang = a * 0.9;
+					v.mark(p.x + (Math.cos(ang) * r) / ASPECT, p.y + Math.sin(ang) * r, ang, 0.3 + k * 0.2, 0.22, HUES.amber, a % 2 ? 0.6 : -0.2, fade);
 				}
+				for (let d = 0; d < 3; d++) v.mark(p.x + (d - 1) * 0.9, p.y - k * 3 - d * 0.4, -Math.PI / 2, 0.36, 0.3, HUES.amber, 0.4, fade);
 			}
-			ctx.restore();
 		},
 
 		click(col, row) {

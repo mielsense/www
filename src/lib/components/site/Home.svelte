@@ -3,7 +3,8 @@
 	import { copy, type Lang, type Row } from '@/copy';
 	import { site } from '@/data/site';
 	import { bees, readHoney } from '@/bees';
-	import { meadow, mountGarden, MIN_CELL } from '@/garden';
+	import { meadow, MIN_CELL } from '@/garden';
+	import { mountGarden } from '@/paint';
 
 	// stars are real numbers from the daily GitHub sync (see +layout.server.ts), never typed by hand
 	let { lang, stars }: { lang: Lang; stars: Record<string, number> } = $props();
@@ -113,7 +114,7 @@
 			</p>
 			<canvas
 				{@attach mountMeadow}
-				class="block w-full cursor-pointer font-mono"
+				class="block w-full cursor-pointer"
 				style:aspect-ratio="{meadow.cols * 0.6} / {meadowRows}"
 				style:min-height="{(meadowRows * MIN_CELL) / 0.6}px"
 				aria-hidden="true"

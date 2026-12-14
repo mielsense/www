@@ -5,7 +5,8 @@
 	import { page } from '$app/state';
 	import { injectAnalytics } from '@vercel/analytics/sveltekit';
 	import favicon from '@/assets/favicon.png';
-	import { COLS, GARDEN_ROWS, MIN_CELL, mountGarden } from '@/garden';
+	import { COLS, GARDEN_ROWS, MIN_CELL } from '@/garden';
+	import { mountGarden } from '@/paint';
 	import PreviewCard from '@/components/site/PreviewCard.svelte';
 	import { copy, langOf } from '@/copy';
 	import { site } from '@/data/site';
@@ -129,10 +130,10 @@
 	<footer class="reveal mt-auto" style:--delay="300ms" style:--rise="0px" style:--blur="0px">
 		<!-- the whole width of the window, cropped to its middle on phones -->
 		<div class="vt pointer-events-none relative left-1/2 mt-[100px] w-screen -translate-x-1/2 px-[22px] sm:mt-[140px]" style:view-transition-name="garden">
-			<!-- as tall as the garden's rows at the width's cell size, so nothing shifts when it draws -->
+			<!-- as tall as the garden's rows at the width's column size, so nothing shifts when it draws -->
 			<canvas
 				{@attach mountGarden}
-				class="block w-full font-mono"
+				class="block w-full"
 				style:aspect-ratio="{COLS * 0.6} / {GARDEN_ROWS}"
 				style:min-height="{(GARDEN_ROWS * MIN_CELL) / 0.6}px"
 				aria-hidden="true"
