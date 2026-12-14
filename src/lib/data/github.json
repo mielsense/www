@@ -1,5 +1,5 @@
 {
-	"syncedAt": "2026-12-13T20:59:38.463Z",
+	"syncedAt": "2026-12-14T11:52:42.891Z",
 	"repos": [
 		{
 			"name": "www",
@@ -9,7 +9,7 @@
 			"language": "TypeScript",
 			"stars": 1,
 			"year": 2026,
-			"pushedAt": "2026-12-12T21:42:31Z"
+			"pushedAt": "2026-12-14T11:52:32Z"
 		},
 		{
 			"name": "mielsense",
@@ -265,10 +265,10 @@
 	"commits": [
 		{
 			"repo": "www",
-			"message": "chore: move urls from miel.my to miel.design",
-			"sha": "7a516f7",
-			"url": "https://github.com/mielsense/www/commit/7a516f771ede4a418bd2c011add80141bbfc993c",
-			"date": "2026-12-04T15:43:49Z"
+			"message": "feat: print the gardens in grain instead of ASCII",
+			"sha": "ff65d92",
+			"url": "https://github.com/mielsense/www/commit/ff65d926f11491be141ff55a07c5f0c42ef8e344",
+			"date": "2026-12-14T11:52:30Z"
 		},
 		{
 			"repo": "mielui",
