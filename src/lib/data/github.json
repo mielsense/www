@@ -1,5 +1,5 @@
 {
-	"syncedAt": "2026-12-22T13:36:56.620Z",
+	"syncedAt": "2026-12-23T13:13:38.360Z",
 	"repos": [
 		{
 			"name": "www",
@@ -9,7 +9,7 @@
 			"language": "TypeScript",
 			"stars": 1,
 			"year": 2026,
-			"pushedAt": "2026-12-21T14:27:55Z"
+			"pushedAt": "2026-12-22T13:36:57Z"
 		},
 		{
 			"name": "mielsense",
@@ -263,13 +263,6 @@
 		}
 	],
 	"commits": [
-		{
-			"repo": "www",
-			"message": "feat: print the gardens in grain instead of ASCII",
-			"sha": "ff65d92",
-			"url": "https://github.com/mielsense/www/commit/ff65d926f11491be141ff55a07c5f0c42ef8e344",
-			"date": "2026-12-14T11:52:30Z"
-		},
 		{
 			"repo": "mielui",
 			"message": "feat(theme)!: make Manrope the default sans font",
@@ -542,6 +535,13 @@
 			"sha": "c43b590",
 			"url": "https://github.com/mielsense/evilcharts-sv/commit/c43b59000d927b23773b72834703bd9b59a4561c",
 			"date": "2026-08-30T17:46:09Z"
+		},
+		{
+			"repo": "evilcharts-sv",
+			"message": "fix(site): move docs header notch left",
+			"sha": "f7fe70b",
+			"url": "https://github.com/mielsense/evilcharts-sv/commit/f7fe70b00a53c339bb8a227133997b93fda87243",
+			"date": "2026-08-30T16:12:49Z"
 		}
 	]
 }
