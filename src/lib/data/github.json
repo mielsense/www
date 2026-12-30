@@ -1,5 +1,5 @@
 {
-	"syncedAt": "2026-12-30T23:32:25.541Z",
+	"syncedAt": "2026-12-30T23:46:48.286Z",
 	"repos": [
 		{
 			"name": "www",
@@ -9,7 +9,7 @@
 			"language": "TypeScript",
 			"stars": 1,
 			"year": 2026,
-			"pushedAt": "2026-12-30T23:32:13Z"
+			"pushedAt": "2026-12-30T23:46:33Z"
 		},
 		{
 			"name": "mielsense",
@@ -263,6 +263,13 @@
 		}
 	],
 	"commits": [
+		{
+			"repo": "www",
+			"message": "feat: checkerboard and a secret on the missing page, and a watch that stays up (#4)",
+			"sha": "8366093",
+			"url": "https://github.com/mielsense/www/commit/8366093204de32ef74e06c88b3cc2d2b14b2e0bd",
+			"date": "2026-12-30T23:46:33Z"
+		},
 		{
 			"repo": "www",
 			"message": "feat: remake the site around a 3D me you can select, resize and poke (#3)",
@@ -535,13 +542,6 @@
 			"sha": "c7c41c2",
 			"url": "https://github.com/mielsense/evilcharts-sv/commit/c7c41c2b933a9937ffd0178689f9de73387a1756",
 			"date": "2026-08-30T17:46:33Z"
-		},
-		{
-			"repo": "evilcharts-sv",
-			"message": "fix(charts): harden ECharts data contracts",
-			"sha": "c43b590",
-			"url": "https://github.com/mielsense/evilcharts-sv/commit/c43b59000d927b23773b72834703bd9b59a4561c",
-			"date": "2026-08-30T17:46:09Z"
 		}
 	]
 }
