@@ -315,9 +315,8 @@ export class Puppet {
 
 		const [x, y] = flat(this.pose, 200);
 		const showing = this.pose === 'time';
-		if (Math.hypot(x - (showing ? 476 : 313), y - (showing ? 522 : 641)) < (showing ? 90 : 46)) return 'watch';
-		// the arm it came from still counts, so it doesn't flicker as he lifts it
-		if (showing && Math.hypot(x - 313, y - 641) < 76) return 'watch';
+		// once his arm is up, everything from where it was to where it is now counts, so you can follow the watch
+		if (showing ? x > 190 && x < 620 && y > 432 && y < 716 : Math.hypot(x - 313, y - 641) < 46) return 'watch';
 
 		const onHead = this.#hitHead(...flat(HEADS[this.#head], 40));
 		if (onHead) return onHead;

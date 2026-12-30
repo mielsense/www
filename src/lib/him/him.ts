@@ -677,16 +677,8 @@ export class Him {
 		this.#nextFiddle = this.clock.t + beats * BEAT + 4;
 		p.nodding = true;
 		for (let i = 0; i < beats && going(); i++) {
-			const side = i % 2 ? 1 : -1;
-			// on every beat, as the end of a wave takes it away
-			springs.grin.to = 1;
 			this.#wear(TEES[(i + 1) % TEES.length], 0.12);
-			springs.squash.vel -= 3;
-			springs.tilt.vel += side * 1.5;
-			springs.hairX.vel += side * 9;
-			springs[side > 0 ? 'roll1' : 'roll0'].vel += side * 3.2;
-			sounds.play('drop', -5);
-			this.clock.wait(BEAT / 2).then(() => going() && sounds.play('chime', TUNE[i % TUNE.length] - 5));
+			this.#bounce(i, going);
 			const loud = Math.min(1, (beats - i) / 3);
 			await this.tween(BEAT, (k) => this.#backdrop.disco(loud, i + Math.min(k, 0.999)), (x) => x);
 		}
@@ -698,6 +690,43 @@ export class Him {
 		p.blink = 1;
 		this.#wear(this.#outfit, 0.22, true);
 		sounds.play('done');
+	}
+
+	/** One beat of a dance, with its two notes. */
+	#bounce(i: number, going: () => boolean) {
+		const { springs } = this.puppet;
+		const side = i % 2 ? 1 : -1;
+		// on every beat, as the end of a wave takes it away
+		springs.grin.to = 1;
+		springs.squash.vel -= 3;
+		springs.tilt.vel += side * 1.5;
+		springs.hairX.vel += side * 9;
+		springs[side > 0 ? 'roll1' : 'roll0'].vel += side * 3.2;
+		sounds.play('drop', -5);
+		this.clock.wait(BEAT / 2).then(() => going() && sounds.play('chime', TUNE[i % TUNE.length] - 5));
+	}
+
+	/** Someone found the odd square of the missing page: he wakes up finished, dances, and goes back to sleep as a drawing. */
+	async dance(beats: number) {
+		if (this.home || !this.settled || this.#still || this.#dancing) return;
+		this.#dancing = true;
+		const move = this.#move;
+		const going = () => move === this.#move;
+		const { puppet: p } = this;
+		this.#wake();
+		this.#awakeUntil = this.clock.t + beats * BEAT + 1;
+		this.#finish(1, 0.3);
+		p.nodding = true;
+		for (let i = 0; i < beats && going(); i++) {
+			this.#bounce(i, going);
+			await this.clock.wait(BEAT);
+		}
+		this.#dancing = false;
+		if (!going()) return;
+		p.nodding = false;
+		p.springs.grin.to = 0;
+		p.blink = 1;
+		this.#finish(0, 0.6);
 	}
 
 	/** Once he is well asleep, he talks. */
@@ -857,6 +886,8 @@ export class Him {
 	/** His soles have links lying on them, everything else is the canvas itself. */
 	#under(e: PointerEvent): Part | null {
 		if ((e.target as Element).closest('[data-bin]')) return null;
+		// a tag says itself what it is for
+		if ((e.target as Element).closest('button.tag, a.tag')) return this.#hot;
 		const sole = (e.target as Element).closest<HTMLElement>('[data-sole]')?.dataset.sole;
 		if (sole) return sole === '0' ? 'sole0' : 'sole1';
 		return e.target === this.canvas || (e.target as Element).closest('[data-box]') ? this.#pick(e) : null;
