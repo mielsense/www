@@ -1,54 +1,50 @@
 # miel.design
 
-Personal site for [@mielsense](https://github.com/mielsense). SvelteKit on Vercel, Tailwind v4, every page prerendered.
+Personal site for [@mielsense](https://github.com/mielsense). SvelteKit on Vercel, Tailwind v4, plain WebGL for him, every page prerendered.
 
 ```sh
 pnpm install
 pnpm dev       # http://localhost:5173
+pnpm check
 pnpm build     # Vercel output in .vercel/output
 pnpm sync      # refresh src/lib/data/github.json from the GitHub API
 ```
 
 ## Pages
 
-- One page, in English at `/` and French at `/fr`. An ASCII sea of cats and fish fills a band at the top (`src/lib/cat-sea.ts`), then the intro, then three lists (work, projects, stack) with dotted leaders, then a garden at the foot of the page (`src/lib/garden.ts`).
-- The header switches language (keeping your scroll position) and theme. `/about`, `/projects` and `/now` redirect to `/` (`vercel.json`).
-- `/rss.xml` is the recent-commit feed. Any other path shows the status code in the same layout.
-- The sea and the garden live in the root layout and are never remounted, so the cats keep swimming when the language changes. Keyboard: `j` and `k` move between list rows. Typing `meow` (or `miaou`) anywhere makes every cat answer over its head; the console says so.
+- `/` is the intro, the tools, and him in a design file: outlines everywhere, finished inside the selection boxes. The boxes can be dragged, resized, and deleted with the bin in their corner or the Delete key, and dragging where there is none draws a new one. The list in the corner (`Play.svelte`) opens when you point at it, shows each of these on him, and ticks off what you have done. His soles are links: Work goes to the projects, Hello copies my email.
+- `/projects` is one big canvas with an index, on the checkerboard of the home page. Drag, scroll or pinch to move around. He sits in the corner and is the way back home.
+- `/projects/<id>` is the same canvas, seen from closer, with his tee in that project's colour. In the corner he is a drawing, and pointing at him finishes him. Arrow keys go through the projects, Esc goes back. Phones get the index and the screens in one column.
+- The home page opens on his outlines being drawn in the middle, then he moves aside and the page comes in. Not when you go back to it, and not when it takes over 3 s to load him. A press or a scroll hurries it.
+- A missing page has him asleep, still a drawing, in an empty selection.
+- Each page also exists in French under `/fr`. `/rss.xml` is the feed of recent commits.
 
-## Where things live
+## Him
 
-- Links and project rows share one preview card, the way Mielui's tooltip shares one bubble: the first waits 200ms, the next opens at once and the card glides there (`src/lib/preview.svelte.ts`, `Preview.svelte` for triggers, `PreviewCard.svelte` for the card). Star counts and the contribution total come from `github.json`. The card's frame is `.float-card` in `src/app.css`.
-- `src/lib/copy.ts` holds every string in both languages and the curated lists. The two intro paragraphs, which carry links and brand marks, are written per language in `src/lib/components/site/Home.svelte`.
-- `src/lib/cat-sea.ts` is the simulation and renderer: boid fish, cats with a 16-node spine sampled into a character grid, wake, paw prints, colored collars. It reads the theme from `.dark` on `<html>`, pauses off screen and draws one still frame for reduced motion.
-- `src/lib/garden.ts` lays out the garland and the meadow from a fixed seed on the old ASCII grid, cell by cell; `src/lib/paint.ts` prints the cells with WebGL as speck grain, solid inside each shape and breaking up at its edges, colours dithering where they meet. Plants sway in the wind and lean away from the pointer. It pauses off screen and holds still for reduced motion.
-- `tweak` in the header opens a Tweakpane (`svelte-tweakpane-ui`, `Tweaks.svelte`). Type: font, size, weight, roundness, optical size, tracking, leading. Layout: column width, sea height. Sea: cats, fish, speed. Garden: wind, grow another. Plus an FPS graph. Type and layout are CSS variables on `<html>` (`cssVars` in `src/lib/tweaks.svelte.ts`, the end of `app.css`), saved in localStorage and written before paint by `app.html`; the sea and the garden read `tweaks` every frame. Roundness and optical size need every axis of Allo, so `static/fonts/allo-full.woff2` (237KB, OFL, see `allo-OFL.txt`) only downloads when one of them moves.
-- The footer links the latest commit (`src/lib/data/activity.ts`, the sync bot's own commits left out), its age worked out in the visitor's browser.
-- `src/hooks.server.ts` sets `<html lang>` from the path, prerendered pages included.
-- `src/lib/data/site.ts` is who and what: name, links, work.
-- `src/lib/theme.svelte.ts` mirrors the theme class and runs the dithered theme switch (`src/lib/dither.ts`).
+One canvas, mounted once in the root layout (`src/lib/components/Him.svelte`), so he can jump from one page to the next. A page tells him where to be with `stage.show(...)` in `afterNavigate` (`src/lib/him/stage.svelte.ts`): on the checkerboard of the home page or sitting small in a corner.
 
-## Data
+- `him.ts` decides what he does: arriving, hopping, looking, waving, reacting to the pointer.
+- `puppet.ts` and `shaders.ts` draw him. Each pose is a render with a depth map and a normal map, bent as relief. His head turns through five renders. `turn.bin` holds the maps that carry one render into the next and keep his jaw the same size on the way.
+- `poses.ts` holds every position measured on the renders. If a render changes, measure again.
+- `boxes.ts` moves the selection boxes and tells the shader where he is finished. `*-o.webp` hold his outlines as distances, `*-q.webp` the order they are drawn in.
+- `eggs.ts` listens for the easter eggs that start from the keyboard. What they do is in `him.ts`, what they say in `src/lib/copy.ts`.
+- `backdrop.ts` is his shadow and the squares that light up, `watch.ts` his watch, which shows the time in Paris.
+- `gl.ts` is all the WebGL he needs, instead of a 3D library. `assets.ts` loads his pictures: first the few that make the drawing, then the ones that finish him, then the other poses.
+- `device.ts` guesses what a small machine can take. After that `him.ts` watches its own frames: it draws fewer pixels when they come late, and half as many frames while he only breathes.
+- `tune.ts` has the numbers worth playing with.
+- Without WebGL or JavaScript, `src/lib/assets/him.webp` stands in for him. With reduced motion he holds still.
 
-`scripts/sync-github.mjs` pulls the public repos and the last commits of the most recently pushed ones into `src/lib/data/github.json`; `.github/workflows/sync-github.yml` runs it daily. The page lists are curated by hand in `copy.ts`; the feed reads the commits.
+## The rest
 
-## Look
-
-- Tokens sit at the top of `src/app.css`. Dark is `#f3f2f2` on `#1c1c1c`, light is `#0c0d0d` on `#faf9f6`. An inline script in `app.html` applies the stored choice before first paint, falling back to the system setting.
-- Allo (OFL) for text, pinned to its rounded cut with only the weight axis kept, subset to Latin in `static/fonts` and preloaded.
-- Color comes only from the sea, the garden and the small brand marks in the intro. Everything else is four grays.
-- `prose-link` (links in sentences) and `row` (list lines with a dotted leader) are utilities in `app.css`.
-
-## Performance
-
-- The sea and the garden draw at 30 fps: both sit on a character grid, so 60 looks the same and costs twice the main thread. Both pause off screen and hold still for reduced motion.
-- The sea only takes the four extra edge samples for cells near a cat's outline; cells well inside are counted as covered.
-- The tweaks pane (Tweakpane is most of the page's script) loads on demand, warmed up when the button is hovered or focused.
-- No UI library ships: the one card frame and the copy button are a few lines of CSS. Tailwind's spacing step is set to 3.6px in `app.css`, the step the layout was tuned on.
+- `src/lib/copy.ts` has every string in both languages, except the intro, which has links and hovers inside its sentences and lives in `components/Intro.svelte`.
+- `src/lib/data/projects.ts` has the projects: colours, screens, and where each one is on the canvas. `src/lib/camera.ts` is what moves over it.
+- `src/lib/sound.svelte.ts` has the sounds, made with ruido: one instrument, a tapped piece of plastic, on one five-note scale. Every link and button makes the `press` sound by itself, and `data-sound` picks another. The choice to mute is remembered.
+- Colours, easings and durations are at the top of `src/app.css`. So is the grain on the page, the checkerboard and the canvas (`--grain`, a tile in `src/lib/assets`). The page is `#f5f6f2` by day and `#10120f` by night.
+- The font is Suisse Intl Trial where it is installed, and Manrope (OFL, `static/fonts`) for everyone else. The trial can't be shipped: its licence is for testing only.
+- `scripts/sync-github.mjs` refreshes the commits for the feed, daily, from `.github/workflows/sync-github.yml`.
 
 ## Shipping
 
-- Site URL is `https://miel.design`, set once in `data/site.ts` and used for canonical, Open Graph, JSON-LD, the sitemap and the feed.
-- `static/og.png` is the share card: the home page itself, dark, at 1200 × 630, with the header links and everything below the intro hidden and `:root { --sea-height: 290px; --tweak-size: 1.55; --column: 66rem }` forced, captured on a frame where the cats are in view. Regenerate it if the portrait or intro changes, and bump the image version in the layout.
-- Vercel Web Analytics is wired in the root layout. Turn on Analytics for the project in the Vercel dashboard.
-- Deploy through the Vercel Git integration so the sync workflow's commits redeploy. The adapter pins the Node 22 runtime.
+- The site URL is set once in `src/lib/data/site.ts`.
+- `static/og.png` is the share card, 1200 × 630, exported from the Paper file. Bump its version in the layout when it changes.
+- Pushes deploy through the Vercel Git integration.

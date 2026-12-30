@@ -2,12 +2,102 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 	<url>
 		<loc>https://miel.design/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://miel.design/" />
 		<xhtml:link rel="alternate" hreflang="fr" href="https://miel.design/fr" />
-		<changefreq>weekly</changefreq>
 	</url>
 	<url>
 		<loc>https://miel.design/fr</loc>
 		<xhtml:link rel="alternate" hreflang="en" href="https://miel.design/" />
-		<changefreq>weekly</changefreq>
+		<xhtml:link rel="alternate" hreflang="fr" href="https://miel.design/fr" />
+	</url>
+	<url>
+		<loc>https://miel.design/projects</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://miel.design/projects" />
+		<xhtml:link rel="alternate" hreflang="fr" href="https://miel.design/fr/projects" />
+	</url>
+	<url>
+		<loc>https://miel.design/fr/projects</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://miel.design/projects" />
+		<xhtml:link rel="alternate" hreflang="fr" href="https://miel.design/fr/projects" />
+	</url>
+	<url>
+		<loc>https://miel.design/projects/benky</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://miel.design/projects/benky" />
+		<xhtml:link rel="alternate" hreflang="fr" href="https://miel.design/fr/projects/benky" />
+	</url>
+	<url>
+		<loc>https://miel.design/fr/projects/benky</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://miel.design/projects/benky" />
+		<xhtml:link rel="alternate" hreflang="fr" href="https://miel.design/fr/projects/benky" />
+	</url>
+	<url>
+		<loc>https://miel.design/projects/evilcharts</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://miel.design/projects/evilcharts" />
+		<xhtml:link rel="alternate" hreflang="fr" href="https://miel.design/fr/projects/evilcharts" />
+	</url>
+	<url>
+		<loc>https://miel.design/fr/projects/evilcharts</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://miel.design/projects/evilcharts" />
+		<xhtml:link rel="alternate" hreflang="fr" href="https://miel.design/fr/projects/evilcharts" />
+	</url>
+	<url>
+		<loc>https://miel.design/projects/mielui</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://miel.design/projects/mielui" />
+		<xhtml:link rel="alternate" hreflang="fr" href="https://miel.design/fr/projects/mielui" />
+	</url>
+	<url>
+		<loc>https://miel.design/fr/projects/mielui</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://miel.design/projects/mielui" />
+		<xhtml:link rel="alternate" hreflang="fr" href="https://miel.design/fr/projects/mielui" />
+	</url>
+	<url>
+		<loc>https://miel.design/projects/mielwm</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://miel.design/projects/mielwm" />
+		<xhtml:link rel="alternate" hreflang="fr" href="https://miel.design/fr/projects/mielwm" />
+	</url>
+	<url>
+		<loc>https://miel.design/fr/projects/mielwm</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://miel.design/projects/mielwm" />
+		<xhtml:link rel="alternate" hreflang="fr" href="https://miel.design/fr/projects/mielwm" />
+	</url>
+	<url>
+		<loc>https://miel.design/projects/coss</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://miel.design/projects/coss" />
+		<xhtml:link rel="alternate" hreflang="fr" href="https://miel.design/fr/projects/coss" />
+	</url>
+	<url>
+		<loc>https://miel.design/fr/projects/coss</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://miel.design/projects/coss" />
+		<xhtml:link rel="alternate" hreflang="fr" href="https://miel.design/fr/projects/coss" />
+	</url>
+	<url>
+		<loc>https://miel.design/projects/onpar</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://miel.design/projects/onpar" />
+		<xhtml:link rel="alternate" hreflang="fr" href="https://miel.design/fr/projects/onpar" />
+	</url>
+	<url>
+		<loc>https://miel.design/fr/projects/onpar</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://miel.design/projects/onpar" />
+		<xhtml:link rel="alternate" hreflang="fr" href="https://miel.design/fr/projects/onpar" />
+	</url>
+	<url>
+		<loc>https://miel.design/projects/qali</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://miel.design/projects/qali" />
+		<xhtml:link rel="alternate" hreflang="fr" href="https://miel.design/fr/projects/qali" />
+	</url>
+	<url>
+		<loc>https://miel.design/fr/projects/qali</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://miel.design/projects/qali" />
+		<xhtml:link rel="alternate" hreflang="fr" href="https://miel.design/fr/projects/qali" />
+	</url>
+	<url>
+		<loc>https://miel.design/projects/sileo</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://miel.design/projects/sileo" />
+		<xhtml:link rel="alternate" hreflang="fr" href="https://miel.design/fr/projects/sileo" />
+	</url>
+	<url>
+		<loc>https://miel.design/fr/projects/sileo</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://miel.design/projects/sileo" />
+		<xhtml:link rel="alternate" hreflang="fr" href="https://miel.design/fr/projects/sileo" />
 	</url>
 </urlset>

@@ -1,10 +1,10 @@
 {
 	"redirects": [
-		{ "source": "/(now|about|projects)", "destination": "/", "permanent": true }
+		{ "source": "/(now|about)", "destination": "/", "permanent": true }
 	],
 	"headers": [
 		{
-			"source": "/(avatar.webp|avatar-288.webp)",
+			"source": "/(avatar.webp|fonts/.*)",
 			"headers": [
 				{
 					"key": "Cache-Control",
@@ -13,7 +13,7 @@
 			]
 		},
 		{
-			"source": "/(og.png|fonts/.*)",
+			"source": "/og.png",
 			"headers": [
 				{
 					"key": "Cache-Control",
