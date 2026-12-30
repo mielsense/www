@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
+	import Floor from '@/components/Floor.svelte';
 	import Icon from '@/components/Icon.svelte';
 	import { copy, langOf, localize } from '@/copy';
 	import { stage } from '@/him/stage.svelte';
@@ -10,6 +11,7 @@
 
 	// this page was never finished, so he stays a drawing here, asleep in an empty selection
 	let seat: HTMLElement;
+	let text = $state<HTMLElement>();
 	afterNavigate(() => stage.show({ kind: 'seat', el: seat, asleep: true }));
 </script>
 
@@ -19,18 +21,23 @@
 </svelte:head>
 
 <main>
+	{#if page.status === 404}<Floor quiet={text} />{/if}
 	<div class="frame" aria-hidden="true">
 		<div class="seat" bind:this={seat}></div>
 		<i></i><i></i><i></i><i></i>
 		<span>{page.status}</span>
 	</div>
-	<h1>{t.title}</h1>
-	<p>{t.text}</p>
-	<a class="press" href={localize('/', lang)}><Icon name="back" />{copy[lang].goHome}</a>
+	<div bind:this={text}>
+		<h1>{t.title}</h1>
+		<p>{t.text}</p>
+		<a class="press" href={localize('/', lang)}><Icon name="back" />{copy[lang].goHome}</a>
+	</div>
 </main>
 
 <style>
 	main {
+		position: relative;
+		isolation: isolate;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -90,7 +97,7 @@
 	}
 	p {
 		margin: 8px 0 24px;
-		color: var(--color-soft);
+		color: var(--color-caption);
 		text-wrap: balance;
 	}
 	a {
