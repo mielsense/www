@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@anaarsonist/ruido':
+        specifier: ^0.2.6
+        version: 0.2.6(react@19.2.8)
       '@vercel/analytics':
         specifier: ^2.0.1
         version: 2.0.1(@sveltejs/kit@2.70.3(@sveltejs/vite-plugin-svelte@7.3.0(svelte@5.57.0)(vite@8.2.2(esbuild@0.28.2)(jiti@2.7.0)))(svelte@5.57.0)(typescript@6.0.3)(vite@8.2.2(esbuild@0.28.2)(jiti@2.7.0)))(react@19.2.8)(svelte@5.57.0)
@@ -41,6 +44,17 @@ importers:
         version: 8.2.2(esbuild@0.28.2)(jiti@2.7.0)
 
 packages:
+
+  '@anaarsonist/ruido@0.2.6':
+    resolution: {integrity: sha512-BnsLx9RI8+tjBdor9NbmESGtsBh0cw6IbX4FSB5WOoQ5f+OsImceByoP/sGI4sbyufKG5rlxM6YnCRBRdr2EMQ==}
+    peerDependencies:
+      react: '>=18'
+      vue: '>=3'
+    peerDependenciesMeta:
+      react:
+        optional: true
+      vue:
+        optional: true
 
   '@esbuild/aix-ppc64@0.28.2':
     resolution: {integrity: sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ==}
@@ -1003,6 +1017,10 @@ packages:
     resolution: {integrity: sha512-msJxIvYDYcoNL+PJsu+7qmpDWsYmAxTY+2TNYXXF0hzBzBk0BMecOqDOG/EckUoKCuKwObfbugIl8QpqHDXeFA==}
 
 snapshots:
+
+  '@anaarsonist/ruido@0.2.6(react@19.2.8)':
+    optionalDependencies:
+      react: 19.2.8
 
   '@esbuild/aix-ppc64@0.28.2':
     optional: true

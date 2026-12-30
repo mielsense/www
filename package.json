@@ -23,6 +23,7 @@
 		"vite": "^8.0.16"
 	},
 	"dependencies": {
+		"@anaarsonist/ruido": "^0.2.6",
 		"@vercel/analytics": "^2.0.1"
 	}
 }

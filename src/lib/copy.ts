@@ -1,107 +1,136 @@
-import { site } from '@/data/site';
+import type { ProjectId } from '@/data/projects';
+import type { Chat, Trick } from '@/him/stage.svelte';
+import type { Mood } from '@/him/watch';
 
 export type Lang = 'en' | 'fr';
 
-/** What a hover card says about a link: a sentence, and whether the thing is still being built. */
-export type Card = { text: string; soon?: boolean };
-
-/** A line in one of the lists: a name, a few words, and small print on the right. Stars come from GitHub. */
-export type Row = { name: string; note: string; meta?: string; href?: string; card?: Card };
-
-const projects = {
-	benky: { name: 'benky', href: 'https://benky.space', meta: 'benky.space' },
-	evilcharts: { name: 'evilcharts-sv', href: 'https://charts.miel.design' },
-	coss: { name: 'coss-sv', href: 'https://coss.miel.design' },
-	onpar: { name: 'onpar', href: 'https://onpar.design' },
-	sileo: { name: 'sileo-svelte', href: 'https://sileo.miel.design' },
-	mielui: { name: 'mielui', href: 'https://ui.miel.design' },
-	qali: { name: 'qali', href: 'https://github.com/mielsense/qali', meta: 'macOS' },
-	mielwm: { name: 'mielwm', href: 'https://wm.miel.design', meta: 'v0.1.3' }
+/**
+ * Every string that isn't a sentence of the home page. Those carry links and hovers in the middle of
+ * the text, so they are written per language in components/Intro.svelte.
+ */
+type Copy = {
+	title: string;
+	description: string;
+	/** the other language, as a link */
+	other: { lang: Lang; label: string; aria: string };
+	nav: { home: string; lights: (dark: boolean) => string; sound: (on: boolean) => string };
+	/** on the selections around him */
+	tags: { time: string; timeIs: (time: string, mood: Mood) => string; work: string; hello: string; /** the first time, the second, and so on */ copied: string[] };
+	/** what the arrow says, and what he says himself. See him/eggs.ts */
+	chat: Record<Chat, string>;
+	/** the list of things to try, in the corner */
+	play: { title: string } & Record<Trick, string>;
+	stop: string;
+	dreams: string[];
+	tools: string;
+	/** what the selections on the home page are, for screen readers */
+	shortcuts: string;
+	work: { title: [string, string]; description: string; visit: (host: string) => string; in: string; out: string; fit: string; near: string; far: string };
+	projects: Record<ProjectId, { line: string; alt: string }>;
+	missing: { title: string; text: string };
+	broken: { title: string; text: string };
+	goHome: string;
 };
 
-export const copy = {
+export const copy: Record<Lang, Copy> = {
 	en: {
-		title: '@miel | portfolio',
-		description: site.description,
-		other: { lang: 'fr' as Lang, href: '/fr', label: 'fr', aria: 'Voir la version française' },
-		contact: 'contact',
-		theme: { aria: (dark: boolean) => `Switch to ${dark ? 'light' : 'dark'} theme` },
-		hero: { name: 'Mathis,', line: 'a design engineer who likes to build stuff.', now: 'Now building' },
-		made: {
-			label: 'Things I’ve made recently',
-			rows: [
-				{ ...projects.benky, note: 'Learning platform', card: { text: 'A learning platform for students.' } },
-				{ ...projects.evilcharts, note: 'Animated charts for Svelte 5', card: { text: 'Animated Svelte 5 chart components on LayerChart or Apache ECharts, installed through shadcn-svelte.' } },
-				{ ...projects.coss, note: 'COSS UI, ported to Svelte 5', card: { text: 'An unofficial Svelte 5 port of COSS UI, built on Shards UI.' } },
-				{ ...projects.onpar, note: 'Design review for pull requests', card: { text: 'Checks the rendered UI of every pull request against your design rules and Paper files.', soon: true } },
-				{ ...projects.sileo, note: 'A physics-based toast', card: { text: 'An opinionated toast component for Svelte, animated with springs.' } },
-				{ ...projects.mielui, note: 'Svelte 5 component library', card: { text: 'My Svelte 5 component library.' } },
-				{ ...projects.qali, note: 'Local-first calendar for macOS', card: { text: 'A local-first Google Calendar app for macOS.' } },
-				{ ...projects.mielwm, note: 'Tiling window manager for macOS', card: { text: 'A tiling window manager for macOS that keeps every window on one endless canvas.' } }
-			] as Row[]
+		title: 'Mathis builds stuff',
+		description: 'I’m Mathis, a design engineer who likes to build stuff. I make AI phone agents at Reecall, and cool stuff on the side.',
+		other: { lang: 'fr', label: 'FR', aria: 'FR, voir le site en français' },
+		nav: {
+			home: 'Back home',
+			lights: (dark) => (dark ? 'Turn the lights on' : 'Turn the lights off'),
+			sound: (on) => (on ? 'Turn the sound off' : 'Turn the sound on')
 		},
+		tags: {
+			time: 'My time',
+			timeIs: (time, mood) => time + (mood ? { late: ', go to bed', lunch: ', I’m eating', weekend: ', it’s the weekend' }[mood] : ' for me'),
+			work: 'Projects',
+			hello: 'Copy my email',
+			copied: ['Copied, talk soon', 'Copied again', 'Yep, same one', 'Just write to me']
+		},
+		chat: { hair: 'not the hair', eyes: 'I need those', watch: 'now I’m late', work: 'that’s my job', hello: 'rude', all: 'great, I’m a sketch', away: 'you upset him' },
+		play: { title: 'Play around', resize: 'Resize a box', draw: 'Draw a new one', delete: 'Delete one' },
+		stop: 'ok, stop',
+		dreams: ['zzz… one more pixel…', 'zzz… center the div…', 'zzz… just one more port…', 'zzz… ship it…'],
+		tools: 'What I work with',
+		shortcuts: 'Shortcuts',
 		work: {
-			label: 'Work',
-			rows: [
-				{ name: site.work.name, note: 'Design engineer', meta: '2023 – now', href: site.work.url, card: { text: 'Real-time voice AI platform for building, running and monitoring phone agents.' } },
-				{ name: 'Freelance', note: 'Full-stack and design', meta: '2023 – now' },
-				{ name: 'Epitech', note: 'Master’s in computer science', meta: 'student', href: 'https://www.epitech.eu/', card: { text: 'Computer science school in France.' } }
-			] as Row[]
+			title: ['Stuff', 'I built.'],
+			description: 'Apps, Svelte libraries and tools Mathis built on the side.',
+			visit: (host) => `Visit ${host}`,
+			in: 'Zoom in',
+			out: 'Zoom out',
+			fit: 'Back to where it was',
+			near: 'just pixels now',
+			far: 'come back'
 		},
-		stack: {
-			label: 'What I work with',
-			more: 'etc.',
-			tools: ['Svelte', 'TypeScript', 'React', 'Rust', 'Go', 'Hono', 'Motion', 'GSAP', 'Paper']
+		projects: {
+			benky: { line: 'A learning platform for students', alt: 'benky, a week of classes, notes and a chat that quizzes you' },
+			evilcharts: { line: 'Animated charts for Svelte', alt: 'evilcharts, bright bar charts on black' },
+			mielui: { line: 'My Svelte components', alt: 'mielui, a composer made with its components' },
+			mielwm: { line: 'Every macOS window on one endless canvas', alt: 'mielwm, a wall of macOS windows seen from above' },
+			coss: { line: 'COSS UI, ported to Svelte', alt: 'coss, the home page of the component library' },
+			onpar: { line: 'Design review for pull requests, coming soon', alt: 'onpar, its logo and the line: every PR, checked against the design' },
+			qali: { line: 'A local\u2011first calendar for macOS', alt: 'qali, charts of how a month of calendar time was spent' },
+			sileo: { line: 'Physics-based toasts for Svelte', alt: 'sileo, the home page of the toast library' }
 		},
-		hello: 'Say hello',
-		links: { cal: 'A 15 minute call, booked on Cal.com.' },
-		cards: { soon: 'In progress', soonShort: 'soon', stars: (n: number) => `${n} ${n === 1 ? 'star' : 'stars'}`, copy: 'Copy', copied: 'Copied' },
-		available: 'Available for work',
-		meadow: { hint: 'Click to plant a flower. Catch a bee for honey.', honey: (n: number) => `${n} ${n === 1 ? 'jar' : 'jars'} of honey` },
-		missing: { title: 'Not found', text: "This page isn't here. The address has a typo, or a cat knocked it off the table.", home: 'Go home' },
-		broken: { title: 'Error', text: 'Something broke on the way here.', home: 'Go home' }
+		missing: { title: 'Nothing here.', text: 'This page doesn’t exist, so I took a nap on it.' },
+		broken: { title: 'Something broke.', text: 'That one is on me. Try again in a minute.' },
+		goHome: 'Go home'
 	},
 	fr: {
-		title: '@miel | portfolio',
-		description: 'Mathis, design engineer chez Reecall. À côté, il fait des bibliothèques Svelte 5 et d’autres projets.',
-		other: { lang: 'en' as Lang, href: '/', label: 'en', aria: 'View the English version' },
-		contact: 'contact',
-		theme: { aria: (dark: boolean) => `Passer au thème ${dark ? 'clair' : 'sombre'}` },
-		hero: { name: 'Mathis,', line: 'un design engineer qui aime construire des choses.', now: 'En ce moment,' },
-		made: {
-			label: 'Ce que j’ai fait récemment',
-			rows: [
-				{ ...projects.benky, note: 'Plateforme d’apprentissage', card: { text: 'Une plateforme d’apprentissage pour les étudiants.' } },
-				{ ...projects.evilcharts, note: 'Graphiques animés pour Svelte 5', card: { text: 'Des composants de graphiques animés pour Svelte 5, sur LayerChart ou Apache ECharts, installés via shadcn-svelte.' } },
-				{ ...projects.coss, note: 'COSS UI, porté vers Svelte 5', card: { text: 'Un portage non officiel de COSS UI vers Svelte 5, construit sur Shards UI.' } },
-				{ ...projects.onpar, note: 'Revue de design des pull requests', card: { text: 'Vérifie l’interface rendue de chaque pull request avec vos règles de design et vos fichiers Paper.', soon: true } },
-				{ ...projects.sileo, note: 'Des toasts animés par la physique', card: { text: 'Un composant de toast pour Svelte, animé par des ressorts.' } },
-				{ ...projects.mielui, note: 'Bibliothèque de composants Svelte 5', card: { text: 'Ma bibliothèque de composants Svelte 5.' } },
-				{ ...projects.qali, note: 'Calendrier local-first pour macOS', card: { text: 'Une app Google Calendar local-first pour macOS.' } },
-				{ ...projects.mielwm, note: 'Gestionnaire de fenêtres pour macOS', card: { text: 'Un gestionnaire de fenêtres en mosaïque pour macOS, qui garde chaque fenêtre sur un canevas sans fin.' } }
-			] as Row[]
+		title: 'Mathis construit des trucs',
+		description: 'Je suis Mathis, un design engineer qui aime construire des trucs. Je fais des agents téléphoniques IA chez Reecall, et des trucs cool à côté.',
+		other: { lang: 'en', label: 'EN', aria: 'EN, view the site in English' },
+		nav: {
+			home: 'Accueil',
+			lights: (dark) => (dark ? 'Allumer la lumière' : 'Éteindre la lumière'),
+			sound: (on) => (on ? 'Couper le son' : 'Remettre le son')
 		},
+		tags: {
+			time: 'Mon heure',
+			timeIs: (time, mood) => time + (mood ? { late: ', au lit', lunch: ', je mange', weekend: ', c’est le week-end' }[mood] : ' chez moi'),
+			work: 'Projets',
+			hello: 'Copier mon email',
+			copied: ['Copié, à bientôt', 'Encore copié', 'Toujours le même', 'Écrivez-moi']
+		},
+		chat: { hair: 'pas les cheveux', eyes: 'j’en ai besoin', watch: 'je vais être en retard', work: 'c’est mon travail', hello: 'malpoli', all: 'super, un croquis', away: 'vous l’avez vexé' },
+		play: { title: 'Amusez-vous', resize: 'Étirer un cadre', draw: 'En dessiner un', delete: 'En supprimer un' },
+		stop: 'bon, stop',
+		dreams: ['zzz… encore un pixel…', 'zzz… centrer la div…', 'zzz… un dernier composant…', 'zzz… on met en prod…'],
+		tools: 'Avec quoi je travaille',
+		shortcuts: 'Raccourcis',
 		work: {
-			label: 'Expérience',
-			rows: [
-				{ name: site.work.name, note: 'Design engineer', meta: '2023 – auj.', href: site.work.url, card: { text: 'Plateforme d’IA vocale en temps réel pour créer, faire tourner et suivre des agents téléphoniques.' } },
-				{ name: 'Freelance', note: 'Full-stack et design', meta: '2023 – auj.' },
-				{ name: 'Epitech', note: 'Master en informatique', meta: 'étudiant', href: 'https://www.epitech.eu/', card: { text: 'École d’informatique en France.' } }
-			] as Row[]
+			title: ['Mes', 'trucs.'],
+			description: 'Des apps, des bibliothèques Svelte et des outils que Mathis a faits à côté.',
+			visit: (host) => `Voir ${host}`,
+			in: 'Zoomer',
+			out: 'Dézoomer',
+			fit: 'Revenir au départ',
+			near: 'que des pixels',
+			far: 'revenez'
 		},
-		stack: {
-			label: 'Avec quoi je travaille',
-			more: 'etc.',
-			tools: ['Svelte', 'TypeScript', 'React', 'Rust', 'Go', 'Hono', 'Motion', 'GSAP', 'Paper']
+		projects: {
+			benky: { line: 'Une plateforme pour apprendre, pour les étudiants', alt: 'benky, une semaine de cours, des notes et un chat qui vous interroge' },
+			evilcharts: { line: 'Des graphiques animés pour Svelte', alt: 'evilcharts, des barres très colorées sur fond noir' },
+			mielui: { line: 'Mes composants Svelte', alt: 'mielui, un champ de message fait avec ses composants' },
+			mielwm: { line: 'Toutes les fenêtres de macOS sur un canevas sans fin', alt: 'mielwm, un mur de fenêtres macOS vu de haut' },
+			coss: { line: 'COSS UI, porté vers Svelte', alt: 'coss, la page d’accueil de la bibliothèque' },
+			onpar: { line: 'La revue de design des pull requests, bientôt', alt: 'onpar, son logo et la phrase : every PR, checked against the design' },
+			qali: { line: 'Un calendrier local\u2011first pour macOS', alt: 'qali, des graphiques du temps passé en un mois' },
+			sileo: { line: 'Des toasts animés par la physique, pour Svelte', alt: 'sileo, la page d’accueil de la bibliothèque' }
 		},
-		hello: 'Écrivez-moi',
-		links: { cal: 'Un appel de 15 minutes, réservé sur Cal.com.' },
-		cards: { soon: 'En cours', soonShort: 'bientôt', stars: (n: number) => `${n} ${n === 1 ? 'étoile' : 'étoiles'}`, copy: 'Copier', copied: 'Copié' },
-		available: 'Disponible pour des projets',
-		meadow: { hint: 'Cliquez pour planter une fleur. Attrapez une abeille pour du miel.', honey: (n: number) => `${n} ${n === 1 ? 'pot' : 'pots'} de miel` },
-		missing: { title: 'Introuvable', text: 'Cette page n’existe pas. L’adresse a une faute, ou un chat l’a fait tomber de la table.', home: 'Retour à l’accueil' },
-		broken: { title: 'Erreur', text: 'Quelque chose a cassé en chemin.', home: 'Retour à l’accueil' }
+		missing: { title: 'Rien ici.', text: 'Cette page n’existe pas, alors j’y fais la sieste.' },
+		broken: { title: 'Quelque chose a cassé.', text: 'C’est ma faute. Réessayez dans une minute.' },
+		goHome: 'Retour à l’accueil'
 	}
-} satisfies Record<Lang, unknown>;
+};
 
 export const langOf = (path: string): Lang => (path === '/fr' || path.startsWith('/fr/') ? 'fr' : 'en');
+
+/** `/projects` in the language of the visitor. */
+export const localize = (path: string, lang: Lang) => (lang === 'en' ? path : path === '/' ? '/fr' : `/fr${path}`);
+
+/** The same page in the other language. */
+export const swap = (path: string) => (langOf(path) === 'fr' ? path.slice(3) || '/' : localize(path, 'fr'));
