@@ -1,16 +1,6 @@
 {
-	"syncedAt": "2026-12-30T23:46:48.286Z",
+	"syncedAt": "2026-12-31T13:58:45.892Z",
 	"repos": [
-		{
-			"name": "www",
-			"description": "Portfolio website",
-			"url": "https://github.com/mielsense/www",
-			"homepage": "https://miel.design",
-			"language": "TypeScript",
-			"stars": 1,
-			"year": 2026,
-			"pushedAt": "2026-12-30T23:46:33Z"
-		},
 		{
 			"name": "mielsense",
 			"description": "Mwa",
@@ -19,7 +9,17 @@
 			"language": null,
 			"stars": 0,
 			"year": 2026,
-			"pushedAt": "2026-12-04T15:54:36Z"
+			"pushedAt": "2026-12-30T23:56:40Z"
+		},
+		{
+			"name": "www",
+			"description": "Portfolio website",
+			"url": "https://github.com/mielsense/www",
+			"homepage": "https://miel.design",
+			"language": "TypeScript",
+			"stars": 1,
+			"year": 2026,
+			"pushedAt": "2026-12-30T23:46:49Z"
 		},
 		{
 			"name": "mielui",
