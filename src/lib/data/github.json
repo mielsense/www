@@ -1,6 +1,26 @@
 {
-	"syncedAt": "2026-12-31T13:58:45.892Z",
+	"syncedAt": "2027-01-01T14:37:43.527Z",
 	"repos": [
+		{
+			"name": "mielwm",
+			"description": "A tiling window manager for macOS that keeps every window on one endless canvas.",
+			"url": "https://github.com/mielsense/mielwm",
+			"homepage": "https://wm.miel.design",
+			"language": "Swift",
+			"stars": 0,
+			"year": 2027,
+			"pushedAt": "2027-01-01T06:43:32Z"
+		},
+		{
+			"name": "www",
+			"description": "Portfolio website",
+			"url": "https://github.com/mielsense/www",
+			"homepage": "https://miel.design",
+			"language": "TypeScript",
+			"stars": 1,
+			"year": 2026,
+			"pushedAt": "2026-12-31T13:58:47Z"
+		},
 		{
 			"name": "mielsense",
 			"description": "Mwa",
@@ -12,16 +32,6 @@
 			"pushedAt": "2026-12-30T23:56:40Z"
 		},
 		{
-			"name": "www",
-			"description": "Portfolio website",
-			"url": "https://github.com/mielsense/www",
-			"homepage": "https://miel.design",
-			"language": "TypeScript",
-			"stars": 1,
-			"year": 2026,
-			"pushedAt": "2026-12-30T23:46:49Z"
-		},
-		{
 			"name": "mielui",
 			"description": "Tasteful svelte 5 component library",
 			"url": "https://github.com/mielsense/mielui",
@@ -30,16 +40,6 @@
 			"stars": 5,
 			"year": 2026,
 			"pushedAt": "2026-12-04T15:18:21Z"
-		},
-		{
-			"name": "mielwm",
-			"description": "A tiling window manager for macOS that keeps every window on one endless canvas.",
-			"url": "https://github.com/mielsense/mielwm",
-			"homepage": "https://wm.miel.design",
-			"language": "Swift",
-			"stars": 0,
-			"year": 2026,
-			"pushedAt": "2026-12-01T06:41:42Z"
 		},
 		{
 			"name": "evilcharts-sv",
