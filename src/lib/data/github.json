@@ -1,6 +1,16 @@
 {
-	"syncedAt": "2027-01-01T14:37:43.527Z",
+	"syncedAt": "2027-01-02T13:09:44.046Z",
 	"repos": [
+		{
+			"name": "www",
+			"description": "Portfolio website",
+			"url": "https://github.com/mielsense/www",
+			"homepage": "https://miel.design",
+			"language": "TypeScript",
+			"stars": 1,
+			"year": 2027,
+			"pushedAt": "2027-01-01T14:37:44Z"
+		},
 		{
 			"name": "mielwm",
 			"description": "A tiling window manager for macOS that keeps every window on one endless canvas.",
@@ -10,16 +20,6 @@
 			"stars": 0,
 			"year": 2027,
 			"pushedAt": "2027-01-01T06:43:32Z"
-		},
-		{
-			"name": "www",
-			"description": "Portfolio website",
-			"url": "https://github.com/mielsense/www",
-			"homepage": "https://miel.design",
-			"language": "TypeScript",
-			"stars": 1,
-			"year": 2026,
-			"pushedAt": "2026-12-31T13:58:47Z"
 		},
 		{
 			"name": "mielsense",
